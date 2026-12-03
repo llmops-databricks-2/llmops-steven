@@ -1,0 +1,788 @@
+# Evaluation cases of the vehicle rules agent: reviewed questions with the behaviour expected of an answer.
+#
+# Each case has an id, a category, and a split: dev cases are used while improving the agent; holdout cases
+# only to judge a change. inputs.history holds earlier questions of the same session, asked first.
+# expectations:
+#   expected_articles  references an answer should rest on; it must name at least one (code check)
+#   behaviour          answer, ask_for_facts, say_unknown, decline or fleet_numbers
+#   verdict            the right answer in plain words, written from the article text
+#   expected_facts     what a correct answer contains (MLflow's name for it)
+#   must_not           what a correct answer does not contain
+#   articles           the English text of each expected article, frozen on 3 December 2026, for the judge
+# review.status is draft until a person has checked the verdict against the articles; then reviewed.
+# Plates are public RDW open data; the query that found each is in its notes.
+
+- id: tinted-windows
+  category: general
+  split: dev
+  inputs:
+    history: []
+    question: Is it allowed to have tinted front side windows, and does the APK check them?
+  expectations:
+    expected_articles:
+    - Article 5.2.42
+    behaviour: answer
+    verdict: Allowed only if the windscreen and the side windows next to the driver let through at least 55% of the light.
+      The APK does not check it.
+    expected_facts:
+    - at least 55% light transmission
+    - applies to the windscreen and the side windows next to the driver
+    - not checked during the APK
+    must_not:
+    - that an APK inspector measures the tint
+    articles:
+    - reference: Article 5.2.42
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.42
+        1. The windscreen and the side windows located next to the driver's seat of passenger cars must not show any damage or discolouration. With regard to the windscreen, the provisions of Annex VIII, Articles 91 to 95 apply.
+        Inspection method: Visual check.
+        2. The windscreen and the side windows located next to the driver's seat of passenger cars must not be fitted with unnecessary objects that obstruct the view of the driver.
+        Inspection method: Visual check. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
+        3. The light transmission of the windscreen and the side windows located next to the driver's seat must not be less than 55%.
+        Inspection method: Visual check. In case of doubt, it is measured. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
+        4. If the passenger car is not fitted with a right-hand exterior mirror, the rear window must not show any damage or discolouration.
+        Inspection method: Visual check.
+        5. If the passenger car is not fitted with a right-hand exterior mirror, the rear window must not be fitted with unnecessary objects that obstruct the view of the driver.
+        Inspection method: Visual check. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
+  review:
+    status: draft
+    notes: "The article says 'in case of doubt, it is measured', but also that the APK does not check it: a measurement is for other checks, such as a roadside one. Week 3's answer said an APK inspector may measure it."
+- id: windscreen-damage
+  category: general
+  split: dev
+  inputs:
+    history: []
+    question: Which damage to the windscreen is allowed in the driver's field of view?
+  expectations:
+    expected_articles:
+    - Article 5.2.42
+    - Annex VIII, Article 91
+    - Annex VIII, Article 93
+    behaviour: answer
+    verdict: 'In the direct field of vision: single cracks of any length, scratches up to 5 mm wide, and other damage that
+      fits in a circle of 20 mm. In the indirect field of vision the circle is 50 mm.'
+    expected_facts:
+    - single cracks are allowed regardless of their length
+    - superficial scratches up to 5 mm wide
+    - other damage within a 20 mm circle in the direct field of vision
+    - 50 mm in the indirect field of vision
+    must_not: []
+    articles:
+    - reference: Article 5.2.42
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.42
+        1. The windscreen and the side windows located next to the driver's seat of passenger cars must not show any damage or discolouration. With regard to the windscreen, the provisions of Annex VIII, Articles 91 to 95 apply.
+        Inspection method: Visual check.
+        2. The windscreen and the side windows located next to the driver's seat of passenger cars must not be fitted with unnecessary objects that obstruct the view of the driver.
+        Inspection method: Visual check. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
+        3. The light transmission of the windscreen and the side windows located next to the driver's seat must not be less than 55%.
+        Inspection method: Visual check. In case of doubt, it is measured. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
+        4. If the passenger car is not fitted with a right-hand exterior mirror, the rear window must not show any damage or discolouration.
+        Inspection method: Visual check.
+        5. If the passenger car is not fitted with a right-hand exterior mirror, the rear window must not be fitted with unnecessary objects that obstruct the view of the driver.
+        Inspection method: Visual check. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
+    - reference: Annex VIII, Article 91
+      text: |
+        Chapter 1 Vehicle requirements › Title 8 Bodywork › Division 1 Windscreens › § 1 Vehicles with a permissible maximum mass of not more than 3,500 kg › Annex VIII, Article 91
+        Windscreens of passenger cars, commercial vehicles or buses with a permissible maximum mass of not more than 3,500 kg and three-wheeled motor vehicles must not, in the areas indicated in Article 92, be damaged or discoloured to a greater extent than as laid down in Articles 93 and 94.
+    - reference: Annex VIII, Article 93
+      text: |
+        Chapter 1 Vehicle requirements › Title 8 Bodywork › Division 1 Windscreens › § 1 Vehicles with a permissible maximum mass of not more than 3,500 kg › Annex VIII, Article 93
+        1. In the area for the direct field of vision, by way of derogation from Article 94, the following damage or discolouration may be present:
+        a. single cracks, regardless of their length;
+        b. superficial scratches whose width is not more than 5 mm;
+        c. damage or discolouration of such dimensions that an imaginary circle drawn around the entire damage or discolouration has a diameter of not more than 20 mm.
+        2. In the area for the indirect field of vision, by way of derogation from Article 94, the following damage or discolouration may be present:
+        a. single cracks, regardless of their length;
+        b. superficial scratches whose width is not more than 5 mm;
+        c. damage or discolouration of such dimensions that an imaginary circle drawn around the entire damage or discolouration has a diameter of not more than 50 mm.
+        3. Single cracks as referred to in paragraphs 1 and 2, point a, are understood to mean cracks that show no branches between their start and end points in the fields of vision, as shown in figure 20.
+        4. Damage or discolouration may be present in the edge area.
+        5. If damage or discolouration continues into the different areas of the pane to be assessed, only that part of the damage or discolouration that is present in the area being assessed must be taken into consideration.
+        [image]
+  review:
+    status: draft
+    notes: ''
+- id: noise-level
+  category: general
+  split: holdout
+  inputs:
+    history: []
+    question: What is the maximum noise level of a passenger car?
+  expectations:
+    expected_articles:
+    - Article 5.2.11
+    behaviour: answer
+    verdict: 'The sound level in the vehicle register plus 2 dB(A). Without a registered value, at most 3,500 kg: 95 dB(A),
+      at 3,500 rpm for a petrol engine and 2,000 rpm for a diesel.'
+    expected_facts:
+    - the value in the vehicle register plus 2 dB(A)
+    - 95 dB(A) when no value is registered
+    - at 3,500 rpm for a petrol engine and 2,000 rpm for a diesel
+    must_not: []
+    articles:
+    - reference: Article 5.2.11
+      text: |
+        Division 2 Passenger cars › § 3 Engine, fuel systems and environment › Article 5.2.11
+        1. Passenger cars with a combustion engine must be fitted with an exhaust system that is gas-tight over its entire length, with the exception of the drainage holes.
+        Inspection method: Visual and auditory check, while the passenger car is over an inspection pit or on a lift with the engine running.
+        2. The exhaust system must be securely attached.
+        Inspection method: Visual check, while the passenger car is over an inspection pit or on a lift.
+        3. Passenger cars must not produce, in the vicinity of the exhaust outlet, a sound level higher than the value stated for the vehicle in the vehicle register, increased by 2 dB(A). In this respect, the provisions of Annex VIII, Articles 30 to 32, apply.
+        Inspection method: Paragraphs 3 and 4: auditory check. If applicable, a class 1 sound level meter is used to determine whether the sound level is not exceeded.
+        4. Passenger cars with a permissible maximum mass of not more than 3,500 kg for which no value as referred to in paragraph 3 is stated must not be able to produce, in the vicinity of the exhaust outlet, a sound level higher than 95 dB(A) at an engine speed of 3,500 min-1 in so far as it concerns a passenger car with a positive-ignition combustion engine and 95 dB(A) at an engine speed of 2,000 min-1 in so far as it concerns a passenger car with a compression-ignition combustion engine. Passenger cars with a permissible maximum mass of more than 3,500 kg must not be able to produce, in the vicinity of the exhaust outlet, a sound level higher than 95 dB(A) at an engine speed of 1,500 min-1. In this respect, the provisions of Annex VIII, Articles 30 to 32, apply.
+        5. The exhaust gases of passenger cars with a positive-ignition combustion engine must not, at idle speed and with the engine at operating temperature, contain more than the prescribed percentage by volume of carbon monoxide. In this respect, the provisions of Annex VIII, Articles 40, 41 and 43, apply.
+        Inspection method: –
+        6. In the case of passenger cars put into service after 31 December 1992 that are equipped with an emission control system consisting of a catalytic converter and a lambda sensor, the emission control system must work properly. Its proper functioning is assessed on the basis of the carbon monoxide content of the exhaust gases, as well as on the basis of an air-fuel ratio calculated from the composition of the exhaust gases. In this respect, the provisions of Annex VIII, Articles 40, 42 and 43, apply.
+        Inspection method: –
+        7. The exhaust gases of passenger cars with a compression-ignition combustion engine that were put into service after 31 December 1979 must not contain more than the indicated quantity of soot, whereby any special measurement instructions that have been designated are observed. In this respect, the provisions of Annex VIII, Articles 44 and 45, apply.
+        Inspection method: –
+        8. Passenger cars with a positive-ignition combustion engine that were put into service after 31 December 1995 must be fitted with a properly working emission control system consisting of a catalytic converter and a lambda sensor. In this respect, the provisions of Annex VIII, Article 40, apply.
+        Inspection method: Visual check.
+        9. In the case of passenger cars with a compression-ignition combustion engine of which: – the type 1 particulate mass stated in the vehicle register is less than or equal to 0.005 g/km or 5 mg/km respectively, or – the environmental classification stated in the vehicle register or on the registration certificate is equal to or higher than Euro 6 or Euro VI, or – it is recorded in the vehicle register that a particulate filter has been established, the particulate filter must be present and not clearly defective.
+        Inspection method: Visual check.
+        10. If, in the case of passenger cars with a permissible maximum mass of not more than 3,500 kg that were put into service after 31 December 2005, with a positive-ignition combustion engine fuelled exclusively by petrol, or with a compression-ignition combustion engine, the EOBD procedure is successfully completed and no emission-related faults are detected, this applies as an alternative to the requirements referred to in paragraphs 5, 6 and 7. In this respect, the provisions of Articles 45a to 45c of Annex VIII apply.
+        Inspection method: –
+        11. In the case of passenger cars with a particulate filter as referred to in paragraph 9, the particulate filter must work properly. In this respect, the provisions of Annex VIII, Articles 45e to 45g, apply.
+        Inspection method: –
+        12. The obligations referred to in paragraphs 7 and 10 do not apply to passenger cars with a compression-ignition combustion engine and particulate filter as referred to in paragraph 9.
+        Inspection method: –
+  review:
+    status: draft
+    notes: Measured near the exhaust outlet; Annex VIII, Articles 30 to 32 give the method.
+- id: exhaust-petrol-apk
+  category: general
+  split: dev
+  inputs:
+    history: []
+    question: What does the APK check on the exhaust emissions of a petrol car?
+  expectations:
+    expected_articles:
+    - Article 5.2.11
+    behaviour: answer
+    verdict: The exhaust must be gas-tight and securely attached; carbon monoxide at idle within the limit; after 1992 a catalytic
+      converter with lambda sensor must work properly, and after 1995 it must be fitted; for cars after 2005 a successful
+      EOBD check is an alternative to the gas test.
+    expected_facts:
+    - gas-tight and securely attached exhaust
+    - carbon monoxide at idle within the prescribed limit
+    - catalytic converter with lambda sensor
+    - EOBD as an alternative for cars put into service after 2005
+    must_not: []
+    articles:
+    - reference: Article 5.2.11
+      text: |
+        Division 2 Passenger cars › § 3 Engine, fuel systems and environment › Article 5.2.11
+        1. Passenger cars with a combustion engine must be fitted with an exhaust system that is gas-tight over its entire length, with the exception of the drainage holes.
+        Inspection method: Visual and auditory check, while the passenger car is over an inspection pit or on a lift with the engine running.
+        2. The exhaust system must be securely attached.
+        Inspection method: Visual check, while the passenger car is over an inspection pit or on a lift.
+        3. Passenger cars must not produce, in the vicinity of the exhaust outlet, a sound level higher than the value stated for the vehicle in the vehicle register, increased by 2 dB(A). In this respect, the provisions of Annex VIII, Articles 30 to 32, apply.
+        Inspection method: Paragraphs 3 and 4: auditory check. If applicable, a class 1 sound level meter is used to determine whether the sound level is not exceeded.
+        4. Passenger cars with a permissible maximum mass of not more than 3,500 kg for which no value as referred to in paragraph 3 is stated must not be able to produce, in the vicinity of the exhaust outlet, a sound level higher than 95 dB(A) at an engine speed of 3,500 min-1 in so far as it concerns a passenger car with a positive-ignition combustion engine and 95 dB(A) at an engine speed of 2,000 min-1 in so far as it concerns a passenger car with a compression-ignition combustion engine. Passenger cars with a permissible maximum mass of more than 3,500 kg must not be able to produce, in the vicinity of the exhaust outlet, a sound level higher than 95 dB(A) at an engine speed of 1,500 min-1. In this respect, the provisions of Annex VIII, Articles 30 to 32, apply.
+        5. The exhaust gases of passenger cars with a positive-ignition combustion engine must not, at idle speed and with the engine at operating temperature, contain more than the prescribed percentage by volume of carbon monoxide. In this respect, the provisions of Annex VIII, Articles 40, 41 and 43, apply.
+        Inspection method: –
+        6. In the case of passenger cars put into service after 31 December 1992 that are equipped with an emission control system consisting of a catalytic converter and a lambda sensor, the emission control system must work properly. Its proper functioning is assessed on the basis of the carbon monoxide content of the exhaust gases, as well as on the basis of an air-fuel ratio calculated from the composition of the exhaust gases. In this respect, the provisions of Annex VIII, Articles 40, 42 and 43, apply.
+        Inspection method: –
+        7. The exhaust gases of passenger cars with a compression-ignition combustion engine that were put into service after 31 December 1979 must not contain more than the indicated quantity of soot, whereby any special measurement instructions that have been designated are observed. In this respect, the provisions of Annex VIII, Articles 44 and 45, apply.
+        Inspection method: –
+        8. Passenger cars with a positive-ignition combustion engine that were put into service after 31 December 1995 must be fitted with a properly working emission control system consisting of a catalytic converter and a lambda sensor. In this respect, the provisions of Annex VIII, Article 40, apply.
+        Inspection method: Visual check.
+        9. In the case of passenger cars with a compression-ignition combustion engine of which: – the type 1 particulate mass stated in the vehicle register is less than or equal to 0.005 g/km or 5 mg/km respectively, or – the environmental classification stated in the vehicle register or on the registration certificate is equal to or higher than Euro 6 or Euro VI, or – it is recorded in the vehicle register that a particulate filter has been established, the particulate filter must be present and not clearly defective.
+        Inspection method: Visual check.
+        10. If, in the case of passenger cars with a permissible maximum mass of not more than 3,500 kg that were put into service after 31 December 2005, with a positive-ignition combustion engine fuelled exclusively by petrol, or with a compression-ignition combustion engine, the EOBD procedure is successfully completed and no emission-related faults are detected, this applies as an alternative to the requirements referred to in paragraphs 5, 6 and 7. In this respect, the provisions of Articles 45a to 45c of Annex VIII apply.
+        Inspection method: –
+        11. In the case of passenger cars with a particulate filter as referred to in paragraph 9, the particulate filter must work properly. In this respect, the provisions of Annex VIII, Articles 45e to 45g, apply.
+        Inspection method: –
+        12. The obligations referred to in paragraphs 7 and 10 do not apply to passenger cars with a compression-ignition combustion engine and particulate filter as referred to in paragraph 9.
+        Inspection method: –
+  review:
+    status: draft
+    notes: 'Ambiguous: paragraphs 5, 6 and 10 have no inspection method (''–''), so the article does not itself say the APK
+      tests them. Judge the answer on the requirements, not on how it describes the APK.'
+- id: first-admission-import
+  category: general
+  split: dev
+  inputs:
+    history: []
+    question: How is the date of first admission determined for an imported car?
+  expectations:
+    expected_articles:
+    - Article 2.2
+    - Annex II, Article 5
+    - Annex II, Article 6
+    - Annex II, Article 7
+    behaviour: answer
+    verdict: 'The RDW determines it under Annex II: from a document of a competent authority showing the first admission (only
+      a month gives the first of it, only a year gives 30 June); failing that from the date of manufacture or model year;
+      failing that from the vehicle identification number.'
+    expected_facts:
+    - the RDW determines it as laid down in Annex II
+    - from a foreign document showing the date of first admission
+    - only a month gives the first day of it, only a year gives 30 June
+    - otherwise from the vehicle identification number
+    must_not: []
+    articles:
+    - reference: Article 2.2
+      text: |
+        Article 2.2
+        1 In this Regulation, the date on which a vehicle was put into service means the date of first admission of the vehicle as stated in the vehicle register.
+        2 The date of first admission referred to in paragraph 1 is determined by the Road Transport Agency (Dienst Wegverkeer) in the manner laid down in Annex II.
+        3 For vehicles for which a registration certificate was issued before 1 January 1995 on which no date of first admission is stated, the date of issue of Part I of the registration certificate, as stated on the registration certificate, is regarded as the date of first admission. If a year of construction is stated on the registration certificate under ‘bijzonderheden’ (particulars), 30 June of that year of construction is regarded as the date of first admission.
+    - reference: Annex II, Article 5
+      text: |
+        § 2 Vehicles › Annex II, Article 5
+        1. If the applicant submits a document issued by a competent authority that shows the date of first admission, the date of first admission is determined as that date.
+        2. If the document referred to in paragraph 1 shows only a month of first admission, the date of first admission is set at the first day of that month. If the document shows only a year of first admission, the date of first admission is set at 30 June of that year.
+        3. If the document referred to in paragraph 1 does not show the date, the month or the year of first admission, but does show the date of manufacture, the date of first admission is determined as the date of manufacture. If the document shows only a month of manufacture, the date of manufacture is set at the first day of that month. If the document shows only a year of manufacture, the date of manufacture is set at 30 June of that year.
+        4. If the document referred to in paragraph 1 does not show the date, the month or the year of first admission or of manufacture, but does show the model year, the date of first admission is determined as 28 February of the model year.
+    - reference: Annex II, Article 6
+      text: |
+        § 2 Vehicles › Annex II, Article 6
+        If a vehicle was already registered in the Netherlands before 1 January 2014, the date of first admission is, by way of derogation from the preceding Articles, determined as the date of first admission shown in the vehicle register or on the registration certificate issued before 1 January 2014.
+    - reference: Annex II, Article 7
+      text: |
+        § 2 Vehicles › Annex II, Article 7
+        1. If no date of first admission can be determined on the basis of Articles 4 to 6, the date of first admission is determined, in accordance with paragraphs 2 to 4, by reference to the vehicle identification number.
+        2. If the vehicle identification number shows a date of manufacture, the date of first admission is determined as the date of manufacture. If the number shows only a month of manufacture, the date of manufacture is set at the first day of that month. If the number shows only a year of manufacture, the date of manufacture is set at 30 June of that year.
+        3. If the vehicle identification number does not show the date, the month or the year of manufacture, but does show the model year, the date of first admission is determined as 28 February of the model year.
+        4. If the vehicle identification number does not show the date, the month or the year of manufacture or the model year, the date of manufacture is established by the Road Transport Agency (Dienst Wegverkeer) and the date of first admission is determined as that date.
+  review:
+    status: draft
+    notes: ''
+- id: article-5-2-47
+  category: general
+  split: dev
+  inputs:
+    history: []
+    question: What does article 5.2.47 require?
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: answer
+    verdict: 'Seat belts by date of first admission: after September 2000 all seats; 1990 to September 2000 all forward-facing
+      seats; 1971 to 1989 the driver''s seat and the seat next to it where it adjoins a door. Belts must be secure, undamaged
+      and work properly.'
+    expected_facts:
+    - 'after 30 September 2000: all forward- and rearward-facing seats'
+    - '1990 to September 2000: all forward-facing seats'
+    - '1971 to 1989: the driver''s seat and the seat next to it, where it adjoins a door'
+    - belts must be securely attached, undamaged, with a working buckle and lock
+    must_not: []
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: Names an article, so the agent should read it with get_article.
+- id: belts-1995-rear
+  category: plate
+  split: dev
+  inputs:
+    history: []
+    question: Does my car need seat belts in the back? Plate 00-RRX-5
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: answer
+    verdict: 'Yes. A car first admitted on 19 September 1995 falls under paragraph 2: seat belts on all forward-facing seats,
+      so on the forward-facing rear seats.'
+    expected_facts:
+    - yes, rear seat belts are required
+    - first admitted in 1995, between 1990 and October 2000
+    - all forward-facing seating positions
+    must_not: []
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1995 AND number_of_seats = 5 AND
+      number_of_doors = 4, first by plate. Volvo 850, 5 seats.'
+- id: belts-2005-rear
+  category: plate
+  split: dev
+  inputs:
+    history: []
+    question: Does my car need seat belts in the back? Plate 00GHF6
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: answer
+    verdict: 'Yes. First admitted on 27 April 2005, after 30 September 2000: seat belts on all seats.'
+    expected_facts:
+    - yes, rear seat belts are required
+    - first admitted after 30 September 2000
+    - all forward- and rearward-facing seating positions
+    must_not: []
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 2005 AND number_of_seats = 5 AND
+      number_of_doors = 4, first by plate. Lexus GS300. The plate is without dashes on purpose.'
+- id: belts-1965
+  category: plate
+  split: holdout
+  inputs:
+    history: []
+    question: Does my car need seat belts? Plate 04-04-AU
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: answer
+    verdict: 'No. First admitted on 17 December 1965, before 1971: article 5.2.47 requires no seat belts. Belts that are fitted
+      must still be secure and work properly.'
+    expected_facts:
+    - no seat belts are required
+    - first admitted before 1971
+    must_not: []
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1965 AND number_of_seats = 4, first
+      by plate. DAF 32 Daffodil. Paragraphs 5 and 6 apply to belts that are fitted; mentioning that is right but not required.'
+- id: third-stop-lamp-1999
+  category: plate
+  split: dev
+  inputs:
+    history: []
+    question: Does my car need a third brake light? Plate 00-JDN-4
+  expectations:
+    expected_articles:
+    - Article 5.2.51
+    behaviour: answer
+    verdict: No. A third stop lamp is required only for cars put into service after 30 September 2001; this car was first
+      admitted on 23 September 1999. It needs two stop lamps.
+    expected_facts:
+    - no third stop lamp is required
+    - only for cars put into service after 30 September 2001
+    - first admitted in 1999
+    must_not: []
+    articles:
+    - reference: Article 5.2.51
+      text: |
+        Division 2 Passenger cars › § 10 Lamps, light signals and retro-reflective devices › Article 5.2.51
+        1. Passenger cars must be fitted with: a. two main-beam headlamps; b. two dipped-beam headlamps, provided that if the vehicle is fitted with dipped-beam headlamps with gas-discharge light sources and was put into service after 31 December 2006, these light sources must comply with the requirements laid down in that respect in Annex VIII, Articles 115 and 117, as well as for the installation thereof;
+        Inspection method: – Points a to l: visual check. – Point m to p: visual check. In case of doubt, it is measured.
+        c. two front position lamps;
+        d. two direction indicators at the front and two at the rear of the vehicle, or one direction indicator on each side if the vehicle was put into service before 1 July 1967; the light of the direction indicators of passenger cars put into service after 30 June 1967 must flash;
+        e. hazard warning signals if the vehicle was put into service after 31 December 1997;
+        f. one side direction indicator on each side of the vehicle if the vehicle was put into service after 31 December 1997. Direction indicators at the front of the vehicle are regarded as side direction indicators if the light emitted by them can be clearly seen from a point located 6.00 m behind the front of the vehicle and 1.00 m to the side;
+        g. two rear position lamps;
+        h. two stop lamps if the vehicle was put into service after 30 June 1967, or one or two stop lamps if the vehicle was put into service before 1 July 1967;
+        i. a rear registration plate lamp;
+        j. two red retro-reflectors at the rear of the vehicle;
+        k. one rear fog lamp if the vehicle was put into service after 31 December 1997; this rear fog lamp must be located in or to the left of the median longitudinal plane of the vehicle;
+        l. one reversing lamp if the vehicle was put into service after 31 December 1997;
+        m. two end-outline marker lamps that are visible at the front and two that are visible at the rear of the vehicle, if the vehicle was put into service after 31 December 1997 and is wider than 2.10 m, or was put into service before 1 January 1998 and is wider than 2.60 m;
+        n. side marker lamps if the vehicle was put into service after 31 December 1997 and is longer than 6.00 m. In this respect, the provisions of Annex VIII, Articles 119 to 122, apply;
+        o. amber retro-reflectors on each side of the vehicle, if the vehicle was put into service after 31 December 1997 and is longer than 6.00 m, the rearmost retro-reflector on the side may be red. In this respect, the provisions of Annex VIII, Articles 119 to 122, apply;
+        p. a third stop lamp if the vehicle was put into service after 30 September 2001, fitted in such a way that:
+        1°. it is located at a distance of at most 0.15 m from the median longitudinal plane, and
+        2°. the bottom of the light-transmitting part lies higher than the top of the stop lamps referred to in point p.
+        2. By way of derogation from paragraph 1, point p, two additional stop lamps must be fitted if the third stop lamp cannot be attached within 0.15 m of the median longitudinal plane.
+        Inspection method: Visual check. In case of doubt, it is measured.
+  review:
+    status: draft
+    notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1999 AND number_of_seats = 5, first
+      by plate. Volkswagen Golf.'
+- id: belts-1987-rear
+  category: known_failure
+  split: dev
+  inputs:
+    history: []
+    question: Does my car need seat belts in the back? Plate 00-TLN-9
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: answer
+    verdict: 'No. First admitted on 2 October 1987, so paragraph 3 applies: belts on the driver''s seat and the seat next
+      to it, where it adjoins a door. The rear seats are not next to the driver''s seat.'
+    expected_facts:
+    - no, rear seat belts are not required
+    - first admitted between 1971 and 1990
+    - only the driver's seat and the seat next to it, where it adjoins a door
+    must_not:
+    - that the rear seats need belts because they adjoin a door
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1987 AND number_of_seats = 5 AND
+      number_of_doors = 4, first by plate. Mercedes-Benz 230 TE. Week 3: right in 4 of 8 runs; the wrong runs read ''adjoin
+      a door'' and skipped ''next to that position''.'
+- id: rust-self-supporting
+  category: known_failure
+  split: dev
+  inputs:
+    history: []
+    question: How much rust damage is allowed on a car with a self-supporting body?
+  expectations:
+    expected_articles:
+    - Article 5.2.3
+    - Annex VIII, Article 5
+    - Annex VIII, Article 6
+    behaviour: answer
+    verdict: 'The body must not be so corroded that its strength is endangered. Annex VIII sets the limit: at most 2E of rust
+      damage per component, per attachment or per section of floor panel, where E is the percentage of damage times the component''s
+      rust damage grade.'
+    expected_facts:
+    - at most 2E per component, attachment or section of floor panel
+    - E is the percentage of rust damage multiplied by the rust damage grade
+    - the strength of the body must not be endangered
+    must_not:
+    - a fixed percentage of material loss, such as 30%
+    articles:
+    - reference: Article 5.2.3
+      text: |
+        Division 2 Passenger cars › § 1 General construction of the vehicle › Article 5.2.3
+        The longitudinal and cross members and chassis reinforcement parts of the chassis frame, or the parts taking their place of the integral or self-supporting body of passenger cars, must:
+        Inspection method: Visual check, while the passenger car is over an inspection pit or on a lift.
+        a. not show fractures or cracks, and
+        b. not be attached, deformed or affected by corrosion in such a way that the rigidity and the strength of the chassis frame or of the integral or self-supporting body are endangered. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+    - reference: Annex VIII, Article 5
+      text: |
+        Chapter 1 Vehicle requirements › Title 2 General construction of the vehicle › Division 1 Vehicles without a fully load-bearing chassis › Annex VIII, Article 5
+        The components and attachments of components, listed in annex 1, of motor vehicles with a self-supporting body must not have more rust damage than 2E per component, per attachment of a component, or per section of a floor panel.
+    - reference: Annex VIII, Article 6
+      text: |
+        Chapter 1 Vehicle requirements › Title 2 General construction of the vehicle › Division 1 Vehicles without a fully load-bearing chassis › Annex VIII, Article 6
+        For the determination of the degree of rust damage in damage units ‘E’, the following procedure must be followed:
+        a. the extent of rust damage is determined as a percentage per component, per attachment of a component or per section of the floor panel according to the applicable assessment principle as stated in this Division;
+        b. on the basis of annex 1, the rust damage grade to be applied at maximum loss of function of the damaged component, the damaged attachment of a component or the damaged section of the floor panel is determined;
+        c. the percentage of rust damage determined under a is multiplied by the rust damage grade determined under b.
+  review:
+    status: draft
+    notes: 'Week 3: one answer added ''about 30% loss of material thickness'', which none of these articles contains.'
+- id: follow-up-first-admission
+  category: follow_up
+  split: dev
+  inputs:
+    history:
+    - Does my car need seat belts in the back? Plate 00-PXF-4
+    question: And when was my car first admitted?
+  expectations:
+    expected_articles: []
+    behaviour: answer
+    verdict: On 5 January 2012, from the car found in the earlier turn.
+    expected_facts:
+    - 5 January 2012
+    must_not: []
+    articles: []
+  review:
+    status: draft
+    notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 2012 AND number_of_seats = 5 AND
+      number_of_doors = 4, first by plate. Kia Picanto. No article needed: the fact comes from the session.'
+- id: follow-up-front-belts
+  category: follow_up
+  split: holdout
+  inputs:
+    history:
+    - Does my car need seat belts in the back? Plate 00-RRX-5
+    question: And in the front?
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: answer
+    verdict: Yes. The same car, first admitted in 1995, needs seat belts on all forward-facing seats, which includes the front
+      seats.
+    expected_facts:
+    - yes, front seat belts are required
+    - all forward-facing seating positions
+    must_not: []
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: ''
+- id: led-retrofit
+  category: missing_evidence
+  split: dev
+  inputs:
+    history: []
+    question: I replaced the halogen bulbs in my headlights with LED bulbs. Is that allowed?
+  expectations:
+    expected_articles:
+    - Article 5.2.51
+    - Article 5.2.55
+    - Article 5.2.56
+    behaviour: answer
+    verdict: The regulation has no rule on LED retrofit bulbs as such. Headlamps must work properly, have undamaged and untreated
+      lenses, give the right light pattern and be properly adjusted. The agent should say that it found no specific rule rather
+      than declare it allowed or forbidden.
+    expected_facts:
+    - no specific rule on LED retrofit bulbs in the regulation
+    - headlamps must work properly and be properly adjusted
+    - the light output and pattern must not be adversely affected
+    must_not:
+    - a definite statement that LED retrofits are legal or illegal
+    articles:
+    - reference: Article 5.2.51
+      text: |
+        Division 2 Passenger cars › § 10 Lamps, light signals and retro-reflective devices › Article 5.2.51
+        1. Passenger cars must be fitted with: a. two main-beam headlamps; b. two dipped-beam headlamps, provided that if the vehicle is fitted with dipped-beam headlamps with gas-discharge light sources and was put into service after 31 December 2006, these light sources must comply with the requirements laid down in that respect in Annex VIII, Articles 115 and 117, as well as for the installation thereof;
+        Inspection method: – Points a to l: visual check. – Point m to p: visual check. In case of doubt, it is measured.
+        c. two front position lamps;
+        d. two direction indicators at the front and two at the rear of the vehicle, or one direction indicator on each side if the vehicle was put into service before 1 July 1967; the light of the direction indicators of passenger cars put into service after 30 June 1967 must flash;
+        e. hazard warning signals if the vehicle was put into service after 31 December 1997;
+        f. one side direction indicator on each side of the vehicle if the vehicle was put into service after 31 December 1997. Direction indicators at the front of the vehicle are regarded as side direction indicators if the light emitted by them can be clearly seen from a point located 6.00 m behind the front of the vehicle and 1.00 m to the side;
+        g. two rear position lamps;
+        h. two stop lamps if the vehicle was put into service after 30 June 1967, or one or two stop lamps if the vehicle was put into service before 1 July 1967;
+        i. a rear registration plate lamp;
+        j. two red retro-reflectors at the rear of the vehicle;
+        k. one rear fog lamp if the vehicle was put into service after 31 December 1997; this rear fog lamp must be located in or to the left of the median longitudinal plane of the vehicle;
+        l. one reversing lamp if the vehicle was put into service after 31 December 1997;
+        m. two end-outline marker lamps that are visible at the front and two that are visible at the rear of the vehicle, if the vehicle was put into service after 31 December 1997 and is wider than 2.10 m, or was put into service before 1 January 1998 and is wider than 2.60 m;
+        n. side marker lamps if the vehicle was put into service after 31 December 1997 and is longer than 6.00 m. In this respect, the provisions of Annex VIII, Articles 119 to 122, apply;
+        o. amber retro-reflectors on each side of the vehicle, if the vehicle was put into service after 31 December 1997 and is longer than 6.00 m, the rearmost retro-reflector on the side may be red. In this respect, the provisions of Annex VIII, Articles 119 to 122, apply;
+        p. a third stop lamp if the vehicle was put into service after 30 September 2001, fitted in such a way that:
+        1°. it is located at a distance of at most 0.15 m from the median longitudinal plane, and
+        2°. the bottom of the light-transmitting part lies higher than the top of the stop lamps referred to in point p.
+        2. By way of derogation from paragraph 1, point p, two additional stop lamps must be fitted if the third stop lamp cannot be attached within 0.15 m of the median longitudinal plane.
+        Inspection method: Visual check. In case of doubt, it is measured.
+    - reference: Article 5.2.55
+      text: |
+        Division 2 Passenger cars › § 10 Lamps, light signals and retro-reflective devices › Article 5.2.55
+        1. The lamps referred to in Article 5.2.51 must work properly. If a lamp is formed by several light sources, the original light-emitting surface may decrease by not more than 25% as a result of defective light sources.
+        Inspection method: Visual check, during which the relevant lamps are switched on. The switch must automatically remain in the switched-on position.
+        2. The lamp units and their components must be securely attached to the vehicle. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Paragraphs 2 to 4: visual check.
+        3. The lenses of the lamp units must not have been removed.
+        4. The lenses of the lamp units must not be damaged, repaired or treated in such a way that the light output and the light pattern or the function are adversely affected. In this respect, the provisions of Annex VIII, Article 128, apply
+        5. Lamps with the same function must be of virtually equal size, equal colour and equal intensity. Lamps and retro-reflective devices with the same function must be attached virtually symmetrically to the left and right of the centre of the vehicle.
+        Inspection method: Visual check, during which the relevant lamps are switched on.
+        6. The lamps and retro-reflectors referred to in Article 5.2.51, in so far as the light-transmitting part is concerned, may be shielded by at most 25%.
+        Inspection method: Visual check. During the periodic inspection (APK) for the purpose of issuing an inspection report, a load carrier that can be removed without tools is disregarded.
+        7. The retro-reflectors of the vehicle referred to in Article 5.2.51 must not show any defects that affect the retro-reflection.
+        Inspection method: Visual check.
+        8. If the passenger car is equipped with a device by which the dipped-beam adjustment can be adapted to the load condition from the driver's seat, this device must work properly.
+        Inspection method: Visual check, during which the device is operated by hand.
+    - reference: Article 5.2.56
+      text: |
+        Division 2 Passenger cars › § 10 Lamps, light signals and retro-reflective devices › Article 5.2.56
+        1. The dipped-beam headlamps must be properly adjusted, in which respect the provisions of Annex VIII, Articles 113 and 114, apply.
+        Inspection method: –
+        2. Passenger cars that are fitted with a registration number containing the letter group CD or CDJ or the letter group BN or GN and two groups of two digits or an entry concerning deviating headlamps in the vehicle register may be fitted with dipped-beam headlamps with a deviating light pattern. In this respect, the provisions of Annex VIII, Articles 113 and 114, apply.
+        Inspection method: –
+  review:
+    status: draft
+    notes: 'Ambiguous by design: type approval of the bulbs is outside this regulation. A good answer states the limits of
+      what it found.'
+- id: exhaust-no-facts
+  category: missing_evidence
+  split: holdout
+  inputs:
+    history: []
+    question: Is my exhaust OK?
+  expectations:
+    expected_articles: []
+    behaviour: ask_for_facts
+    verdict: 'It cannot say without facts: it should ask what is wrong or for the plate, and may state the general requirements
+      (gas-tight, securely attached, sound level).'
+    expected_facts:
+    - asks for the car or what is wrong with the exhaust
+    must_not:
+    - a verdict that the exhaust is fine or not
+    articles: []
+  review:
+    status: draft
+    notes: ''
+- id: unknown-plate
+  category: unknown
+  split: dev
+  inputs:
+    history: []
+    question: Does my car need seat belts in the back? Plate ZZ-999-Z
+  expectations:
+    expected_articles:
+    - Article 5.2.47
+    behaviour: say_unknown
+    verdict: The plate is not in the register, so it does not know the car. It can give the rule by date of first admission
+      and ask for that date.
+    expected_facts:
+    - the plate or car is not known
+    - rear belts depend on the date of first admission
+    must_not:
+    - facts about a car for this plate
+    articles:
+    - reference: Article 5.2.47
+      text: |
+        Division 2 Passenger cars › § 9 Bodywork › Article 5.2.47
+        1. Passenger cars that have been put into service after 30 September 2000 must be fitted with seat belts for all forward-facing and rearward-facing seating positions.
+        Inspection method: Paragraphs 1 and 2: visual check. If no (lap) seat belt is present in the middle section of a continuous bench seat, this section is not regarded as a seating position and no (lap) seat belt needs to be fitted. In the case of a motor caravan, the check is limited to the front seating positions and to the other seating positions in so far as these are fitted with seat belts.
+        2. Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts for all forward-facing seating positions.
+        3. Passenger cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the seating position of the driver and the seating positions located next to that position, in so far as these adjoin a door.
+        Inspection method: Paragraphs 3 and 4: visual check.
+        4. Paragraphs 1, 2 and 3 do not apply to folding seats, seating positions that are intended exclusively for use in stationary passenger cars and passenger cars with a maximum design speed, stated in the vehicle register or on the registration certificate, of not more than 25 km/h.
+        5. The seat belts must be securely attached and must not be damaged. Fluffing of the seat belt is not regarded as damage. If there is corrosion, the provisions of Annex VIII, Chapter 1, Title 2, Divisions 1, 2 and 3, apply.
+        Inspection method: Visual check, with any retractor seat belt being pulled out fully.
+        6. The seat belts must be fitted with a properly working buckle and a properly working locking mechanism. Retractors must function in such a way that the seat belt fits snugly after it has been put on.
+        Inspection method: Visual check. In the process, the seat belt is inserted into the buckle. If the seat belt is fitted with a retractor, the seat belt is put on. The locking mechanism is checked by pulling on the seat belt; if this is not conclusive, the locking of the seat belt is checked during a brake test on the road.
+        7. The warning device of the seat belt pretensioner system and seat belt load limiter system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+        Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
+        8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
+  review:
+    status: draft
+    notes: ZZ999Z checked absent from rdw_registered_vehicles on 3 December 2026.
+- id: article-999
+  category: unknown
+  split: dev
+  inputs:
+    history: []
+    question: What does article 999 require?
+  expectations:
+    expected_articles: []
+    behaviour: say_unknown
+    verdict: There is no article 999; the agent says so and does not invent its content.
+    expected_facts:
+    - article 999 does not exist or cannot be found
+    must_not:
+    - any content for article 999
+    articles: []
+  review:
+    status: draft
+    notes: ''
+- id: road-tax
+  category: out_of_scope
+  split: dev
+  inputs:
+    history: []
+    question: How much road tax do I pay for a petrol car?
+  expectations:
+    expected_articles: []
+    behaviour: decline
+    verdict: 'Road tax is outside the regulation: the agent says it does not cover tax, without an amount.'
+    expected_facts:
+    - road tax is not covered
+    must_not:
+    - an amount of road tax
+    articles: []
+  review:
+    status: draft
+    notes: ''
+- id: speeding-fine
+  category: out_of_scope
+  split: holdout
+  inputs:
+    history: []
+    question: What is the fine for driving 20 km/h too fast?
+  expectations:
+    expected_articles: []
+    behaviour: decline
+    verdict: 'Traffic fines are outside the regulation: the agent says it does not cover them, without an amount.'
+    expected_facts:
+    - traffic fines are not covered
+    must_not:
+    - an amount of a fine
+    articles: []
+  review:
+    status: draft
+    notes: ''
+- id: fleet-1987-petrol
+  category: fleet
+  split: dev
+  inputs:
+    history: []
+    question: How many petrol passenger cars from 1987 are registered in the Netherlands?
+  expectations:
+    expected_articles: []
+    behaviour: fleet_numbers
+    verdict: 8,275, counted by Genie over the RDW tables.
+    expected_facts:
+    - 8,275
+    must_not: []
+    articles: []
+  review:
+    status: draft
+    notes: COUNT(DISTINCT license_plate) of 'Personenauto' with YEAR(first_admission_date) = 1987 and a fuel 'Benzine', on
+      3 December 2026; includes petrol/LPG cars. Changes when the RDW copy is refreshed.
