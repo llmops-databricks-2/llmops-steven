@@ -32,6 +32,7 @@ PLATE_SHAPES = {
 }
 # A plate with its dashes, or without them. Not with spaces: "in 19 am" would look like a plate.
 PLATE_CANDIDATE = re.compile(r"(?<![\w.-])(?:\w{1,4}-\w{1,4}-\w{1,4}|\w{6})(?![\w-]|\.\w)")
+PLATE_MASK = "[plate]"
 
 # The register is in Dutch and the regulation's chunks in English, so the agent gets the regulation's words. A value
 # not listed here is the same in both, like Diesel, or passes as it is.
@@ -71,6 +72,11 @@ def _shape(plate: str) -> str:
 def find_plate(message: str) -> str | None:
     """Return the first plate in a message, normalized; None if it has none."""
     return next(filter(None, map(normalize_plate, PLATE_CANDIDATE.findall(message))), None)
+
+
+def mask_plates(text: str) -> str:
+    """Return a text with every plate in it, with dashes or without, replaced by PLATE_MASK."""
+    return PLATE_CANDIDATE.sub(lambda match: PLATE_MASK if normalize_plate(match.group()) else match.group(), text)
 
 
 def lookup_car(config: ProjectConfig, workspace: WorkspaceClient, plate: str) -> dict[str, Any] | None:

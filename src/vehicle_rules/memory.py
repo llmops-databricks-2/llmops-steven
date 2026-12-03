@@ -9,7 +9,9 @@ the request.
 from typing import Any
 from uuid import uuid4
 
+import mlflow
 import psycopg
+from mlflow.entities import SpanType
 from psycopg.types.json import Jsonb
 
 from vehicle_rules.agent import Message, Turn, VehicleRulesAgent
@@ -56,8 +58,30 @@ def save_messages(conn: psycopg.Connection, session_id: str, owner_id: str, mess
         cursor.executemany(_SAVE, rows)
 
 
-def chat(conn: psycopg.Connection, agent: VehicleRulesAgent, session_id: str, owner_id: str, message: str) -> Turn:
-    """Answer a message in its session: load the history, run the turn, save what is new."""
-    turn = agent.chat(message, load_messages(conn, session_id, owner_id))
-    save_messages(conn, session_id, owner_id, turn.messages)
+def chat(
+    conn: psycopg.Connection,
+    agent: VehicleRulesAgent,
+    session_id: str,
+    owner_id: str,
+    message: str,
+    request_id: str | None = None,
+) -> Turn:
+    """Answer a message in its session: load the history, run the turn, save what is new.
+
+    The turn is one trace, with the session and the caller's request ID on it, so that a session's turns can be
+    found together and a request can be found by the ID its caller knows. The owner is not on it: a trace does not
+    need to say who asked.
+    """
+    with mlflow.start_span(name="session_turn", span_type=SpanType.CHAIN) as span:
+        span.set_inputs({"message": message})
+        mlflow.update_current_trace(session_id=session_id, client_request_id=request_id)
+        with mlflow.start_span(name="memory_load", span_type=SpanType.MEMORY) as load:
+            load.set_inputs({"session_id": session_id})
+            history = load_messages(conn, session_id, owner_id)
+            load.set_outputs({"messages": len(history)})
+        turn = agent.chat(message, history)
+        with mlflow.start_span(name="memory_save", span_type=SpanType.MEMORY) as save:
+            save.set_inputs({"session_id": session_id, "messages": len(turn.messages)})
+            save_messages(conn, session_id, owner_id, turn.messages)
+        span.set_outputs({"answer": turn.answer})
     return turn
