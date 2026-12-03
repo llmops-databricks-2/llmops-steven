@@ -12,12 +12,15 @@ from typing import Any
 
 import mlflow
 from mlflow.entities import LiveSpan
+from mlflow.entities.trace_location import UnityCatalog
 
 from vehicle_rules.config import ProjectConfig
 from vehicle_rules.tools import SEARCH_GRANULARITY
 from vehicle_rules.vehicles import mask_plates
 
 PACKAGE = "arxiv-curator"
+# The prefix of the trace tables in the environment's schema, as the course's onboarding created them.
+TRACE_TABLE_PREFIX = "llmops"
 
 
 def _masked(value: Any) -> Any:  # noqa: ANN401
@@ -42,6 +45,34 @@ def redact_plates(span: LiveSpan) -> None:
 def configure_tracing() -> None:
     """Mask plates in every span of this process. The agent calls this, so that no caller can forget it."""
     mlflow.tracing.configure(span_processors=[redact_plates])
+
+
+def set_trace_destination(config: ProjectConfig) -> str:
+    """Send this process's traces to the environment's experiment, whose traces are kept in Unity Catalog.
+
+    Onboarding created the experiment and bound it to the trace tables in the environment's schema. This checks that
+    binding and changes nothing: an experiment that is missing, or keeps its traces elsewhere, is an error. Returns
+    the experiment ID.
+    """
+    os.environ["MLFLOW_TRACING_SQL_WAREHOUSE_ID"] = config.warehouse_id
+    mlflow.set_tracking_uri("databricks")
+    experiment = mlflow.get_experiment_by_name(config.experiment_path)
+    if experiment is None:
+        raise ValueError(f"There is no experiment {config.experiment_path}.")
+    expected = (config.catalog, config.schema, TRACE_TABLE_PREFIX)
+    location = experiment.trace_location
+    bound = (
+        (location.catalog_name, location.schema_name, location.table_prefix)
+        if isinstance(location, UnityCatalog)
+        else None
+    )
+    if bound != expected:
+        raise ValueError(
+            f"Experiment {config.experiment_path} keeps its traces in {location}, not in the tables "
+            f"{'.'.join(expected)}_* of this environment."
+        )
+    mlflow.set_experiment(experiment_id=experiment.experiment_id)
+    return experiment.experiment_id
 
 
 def _package_version() -> str:

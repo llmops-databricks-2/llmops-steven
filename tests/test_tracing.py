@@ -6,11 +6,12 @@ from unittest.mock import MagicMock
 import mlflow
 import pytest
 from mlflow.entities import Trace
+from mlflow.entities.trace_location import UnityCatalog
 from test_agent import agent, call, reply
 from test_memory import connection
 
 from vehicle_rules.memory import chat
-from vehicle_rules.tracing import redact_plates, version_tags
+from vehicle_rules.tracing import redact_plates, set_trace_destination, version_tags
 from vehicle_rules.vehicles import PLATE_MASK, mask_plates
 
 CAR = {"license_plate": "AB123C", "make": "VOLVO", "first_admission_date": "19870312"}
@@ -118,3 +119,36 @@ def test_a_tool_mlflow_cannot_show_does_not_fail_the_turn() -> None:
     assert bot.chat("Hi").answer == "Hello."
     model = next(span for span in last_trace().data.spans if span.name == "model")
     assert "tools_not_shown" in model.attributes
+
+
+def destination(experiment: object) -> MagicMock:
+    """Return a fake MLflow whose experiment is the one given."""
+    fake = MagicMock()
+    fake.get_experiment_by_name.return_value = experiment
+    return fake
+
+
+CONFIG = MagicMock(experiment_path="/llmops/me-dev", catalog="dev", schema="me", warehouse_id="w")
+
+
+def test_the_destination_is_the_experiment_bound_to_the_schema(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Its traces go to the environment's tables, and the warehouse that reads them is set."""
+    fake = destination(MagicMock(experiment_id="7", trace_location=UnityCatalog("dev", "me", "llmops")))
+    monkeypatch.setattr("vehicle_rules.tracing.mlflow", fake)
+    assert set_trace_destination(CONFIG) == "7"
+    fake.set_experiment.assert_called_once_with(experiment_id="7")
+
+
+@pytest.mark.parametrize(
+    "experiment",
+    [None, MagicMock(trace_location=UnityCatalog("prd", "me", "llmops")), MagicMock(trace_location=None)],
+)
+def test_a_missing_or_elsewhere_bound_experiment_is_an_error(
+    monkeypatch: pytest.MonkeyPatch, experiment: object
+) -> None:
+    """Nothing is created or moved: the traces would land where no one looks for them."""
+    fake = destination(experiment)
+    monkeypatch.setattr("vehicle_rules.tracing.mlflow", fake)
+    with pytest.raises(ValueError, match="/llmops/me-dev"):
+        set_trace_destination(CONFIG)
+    fake.set_experiment.assert_not_called()
