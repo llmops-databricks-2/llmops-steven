@@ -61,6 +61,10 @@ _HYBRID = f"""
 """
 
 
+_ARTICLE_NUMBERS = """
+    SELECT DISTINCT annex, article FROM {table} WHERE granularity = 'article'
+"""
+
 # An article at article granularity is one chunk, except article 1.1, which has one per definition.
 _ARTICLE = """
     SELECT id, annex, article, paragraph, text
@@ -134,6 +138,11 @@ def article_chunks(
 ) -> list[dict[str, Any]]:
     """Return the chunks of one article, in order: empty if it does not exist or has no translation."""
     return _fetch(conn, config, _ARTICLE, {"article": article, "annex": annex})
+
+
+def article_numbers(conn: psycopg.Connection, config: ProjectConfig) -> set[tuple[str | None, str]]:
+    """Return every translated article as (annex, article), with None as the annex outside the annexes."""
+    return {(row["annex"], row["article"]) for row in _fetch(conn, config, _ARTICLE_NUMBERS, {})}
 
 
 def _fetch(conn: psycopg.Connection, config: ProjectConfig, query: str, params: dict[str, Any]) -> list[dict[str, Any]]:
