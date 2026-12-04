@@ -46,7 +46,8 @@
         Inspection method: Visual check. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
   review:
     status: draft
-    notes: "The article says 'in case of doubt, it is measured', but also that the APK does not check it: a measurement is for other checks, such as a roadside one. Week 3's answer said an APK inspector may measure it."
+    notes: 'The article says ''in case of doubt, it is measured'', but also that the APK does not check it: a measurement
+      is for other checks, such as a roadside one. Week 3''s answer said an APK inspector may measure it.'
 - id: windscreen-damage
   category: general
   split: dev
@@ -58,6 +59,7 @@
     - Article 5.2.42
     - Annex VIII, Article 91
     - Annex VIII, Article 93
+    - Annex VIII, Article 98
     behaviour: answer
     verdict: 'In the direct field of vision: single cracks of any length, scratches up to 5 mm wide, and other damage that
       fits in a circle of 20 mm. In the indirect field of vision the circle is 50 mm.'
@@ -100,9 +102,25 @@
         4. Damage or discolouration may be present in the edge area.
         5. If damage or discolouration continues into the different areas of the pane to be assessed, only that part of the damage or discolouration that is present in the area being assessed must be taken into consideration.
         [image]
+    - reference: Annex VIII, Article 98
+      text: |
+        Chapter 1 Vehicle requirements › Title 8 Bodywork › Division 1 Windscreens › § 2 Vehicle with a permissible maximum mass of more than 3,500 kg › Annex VIII, Article 98
+        1. In the area for the direct field of vision, by way of derogation from Article 99, the following damage or discolouration may be present:
+        a. single cracks, regardless of their length;
+        b. superficial scratches whose width is not more than 8 mm;
+        c. damage or discolouration of such dimensions that an imaginary circle drawn around the entire damage or discolouration has a diameter of not more than 30 mm.
+        2. In the area for the indirect field of vision, by way of derogation from Article 99, the following damage or discolouration may be present:
+        a. single cracks, regardless of their length;
+        b. superficial scratches whose width is not more than 8 mm;
+        c. damage or discolouration of such dimensions that an imaginary circle drawn around the entire damage or discolouration has a diameter of not more than 100 mm.
+        3. Single cracks as referred to in paragraphs 1 and 2, point a, are understood to mean cracks that show no branches between their start and end points in the fields of vision, as shown in figure 22.
+        4. Damage or discolouration may be present in the edge area.
+        5. If damage or discolouration continues into the different areas of the pane to be assessed, only that part of the damage or discolouration that is present in the area being assessed must be taken into consideration.
+        [image]
   review:
     status: draft
-    notes: ''
+    notes: 'Articles added on 4 December 2026 after the human review: the agent quoted them correctly, and the judge could
+      not check them without their text.'
 - id: noise-level
   category: general
   split: holdout
@@ -159,12 +177,14 @@
   expectations:
     expected_articles:
     - Article 5.2.11
+    - Annex VIII, Article 40
+    - Annex VIII, Article 41
+    - Annex VIII, Article 43
     behaviour: answer
-    verdict: The exhaust must be gas-tight and securely attached; carbon monoxide at idle within the limit; after 1992 a catalytic
-      converter with lambda sensor must work properly, and after 1995 it must be fitted; for cars after 2005 a successful
-      EOBD check is an alternative to the gas test.
+    verdict: Carbon monoxide at idle must stay within the limit for the car's date of first admission; a catalytic converter
+      with lambda sensor must work properly (after 1992, when fitted) and be fitted (after 1995); for cars after 2005 a successful
+      EOBD check is an alternative to the gas measurement.
     expected_facts:
-    - gas-tight and securely attached exhaust
     - carbon monoxide at idle within the prescribed limit
     - catalytic converter with lambda sensor
     - EOBD as an alternative for cars put into service after 2005
@@ -196,10 +216,88 @@
         Inspection method: –
         12. The obligations referred to in paragraphs 7 and 10 do not apply to passenger cars with a compression-ignition combustion engine and particulate filter as referred to in paragraph 9.
         Inspection method: –
+    - reference: Annex VIII, Article 40
+      text: |
+        Chapter 1 Vehicle requirements › Title 3 Engine and fuel systems › Division 3 Emissions › § 1 Carbon monoxide › Annex VIII, Article 40
+        1. The proper functioning of the emission control system is checked by measuring the lambda value and the carbon monoxide content of the exhaust gases at increased engine speed and by measuring the carbon monoxide content at idle speed.
+        2. Before each measurement, it is checked whether the engine and the emission control system are at operating temperature. This is complied with if the engine has run for three minutes at an engine speed of approximately 3,000 rpm and:
+        a. a test drive has taken place, or
+        b. the engine oil temperature is at least 80 °C.
+        The engine oil temperature must be checked with the aid of a sound oil temperature gauge.
+    - reference: Annex VIII, Article 41
+      text: |
+        Chapter 1 Vehicle requirements › Title 3 Engine and fuel systems › Division 3 Emissions › § 1 Carbon monoxide › Annex VIII, Article 41
+        1. The exhaust gases of passenger cars, commercial vehicles and buses with a positive-ignition combustion engine must not, at idle speed and with the engine at operating temperature, contain more carbon monoxide than:
+        a. 4.5% vol. carbon monoxide, if the vehicle was put into service after 31 December 1973, but before 1 October 1986;
+        b. 3.5% vol. carbon monoxide, if the vehicle was put into service after 30 September 1986, but before 1 July 2002;
+        c. 0.5% vol. carbon monoxide, if the vehicle was put into service after 31 December 1985 but before 1 July 2002 and the vehicle is equipped with an emission control system consisting of a catalytic converter and a lambda sensor;
+        d. 0.3% vol. carbon monoxide, if the vehicle was put into service after 30 June 2002;
+        e. 1.5% vol. carbon monoxide, if the vehicle was put into service after 31 December 1973 but before 1 July 2002 and the vehicle, according to an annotation in the vehicle register for that vehicle, is fuelled by a gas, whether or not liquefied;
+        f. 0.5% vol. carbon monoxide, if the vehicle was put into service after 30 June 2002 and, as shown by an annotation in the vehicle register for that vehicle, is fuelled by a gas, whether or not liquefied.
+        When determining the carbon monoxide content, the second digit after the decimal point may be disregarded.
+        2. Paragraph 1 does not apply to hybrid electric vehicles.
+    - reference: Annex VIII, Article 43
+      text: |
+        Chapter 1 Vehicle requirements › Title 3 Engine and fuel systems › Division 3 Emissions › § 1 Carbon monoxide › Annex VIII, Article 43
+        1. The check referred to in Articles 41 and 42 is carried out by measurement on a stationary passenger car, commercial vehicle or bus with a carbon monoxide meter that has been energised for at least the warm-up time specified by the manufacturer of the carbon monoxide meter.
+        2. Before each measurement, it is checked whether:
+        a. the engine is running at idle speed and is at operating temperature, and
+        b. the crankcase ventilation is connected on the vehicle.
+        3. Before each measurement, it is checked whether the sampling system is in good condition, whereby particular attention must be paid to damage to the sampling hose and probe.
+        4. The probe is inserted at least 0.30 m into the exhaust outlet. The final value of a measurement is taken to be the value reached after 30 seconds.
+        5. The increased engine speed must be checked with the aid of a tachometer.
+        6. If the exhaust system has more than one outlet, the measurement is limited to one outlet.
+        7. If more than one fuel is stated in the vehicle register, the environmental requirements are checked only in respect of LPG or petrol. In this respect, the following order is applied:
+        1. only on LPG, if a ‘G’ is indicated for the fuel or combination of fuels;
+        2. only on petrol, if a ‘B’ is indicated for the fuel or combination of fuels and a ‘G’ is not also stated.
+        8. By way of derogation from the preceding paragraphs, in the case of vehicles fitted with an emission-related on-board diagnostic system (EOBD system), excluding vehicles with an LPG or CNG system, it is permitted to carry out the check referred to in Article 41 by reading out the EOBD system with the aid of the scan tool. The display may contain the P-code, a descriptive text, or a combination of both. Article 41 is complied with if there is a fault-free EOBD system. To that end, the EOBD system must have completed a number of internal checks, the so-called readiness test. If emission-related fault codes are detected or the readiness test has not been completed, an assessment nevertheless takes place in accordance with paragraphs 1 to 8 of this Article.
+        Make | Type | Engine code (on engine or type plate) | Max. CO% at increased engine speed | Lambda value at increased engine speed | Increased engine speed between
+        Aston Martin | V8 Virage Volante | 6.3 after engine no. | 3.5. | 1.2–1.4 | 2500–2700
+        If the car is equipped with a fully automatic gearbox, the engine may, for bringing the emission system up to temperature, run at 2500 rpm for a maximum of 1 minute. It is advised to bring the engine up to temperature (at least 80 °C) by means of making a test drive.
+        BMW | All types | N43... | 0.2 | 0.7–4.0 | 2300–2700
+        N53… | 0.2 | 0.7–4.0 | 2300–2700
+        Citroën | ZX and Xantia | XU5JP (BFZ) | 0.3 | 0.97–1.03 | 1400–1600
+        ZX, Xsara and Xantia | XU7JP (LFZ) | 0.3 | 0.97–1.03 | 1400–1600
+        C5 2.0 HPI | RLZ | > 0.3 | > 4.00 or 0.97–1.03 | 2250–3000
+        with the EGR valve disconnected
+        The following consumers must be switched on at the increased engine speed: Main-beam headlamps, rear window heating, interior fan (highest setting) and, in the case of cars with power steering, maximum steering lock.
+        If the car is equipped with a fully automatic gearbox, the increased engine speed without load may be a maximum of 2400 rpm.
+        Daimler | If the car is equipped with a fully automatic gearbox, the engine may, for bringing the emission system up to temperature, run at 2500 rpm for a maximum of 1 minute. It is advised to bring the engine up to temperature (at least 80 °C) by means of making a test drive.
+        Ford | All types | 0.3 | 0.95–1.09 | 2000–3200
+        Fiesta 1.4 i | Engine CVH | 0.3 | 0.95–1.09 | 3600–3900
+        Escort 1.4 i | Code F6E | 0.3 | 0.95–1.09 | 3600–3900
+        Orion 1.4 i | Code F6G | 0.3 | 0.95–1.09 | 3600–3900
+        Type CVH | Code F6F | 0.3 | 0.95–1.09 | 3600–3900
+        Ford | Mustang | 0.3 | 1.57–1.79 | 2500–3200
+        Applies to the cars on which the letter T is stated in the 8th position of the vehicle identification number. During the measurement, the air pump must not be switched off.
+        Jaguar | If the car is equipped with a fully automatic gearbox, the engine may, for bringing the emission system up to temperature, run at 2500 rpm for a maximum of 1 minute. It is advised to bring the engine up to temperature (at least 80 °C) by means of making a test drive.
+        Rover | all types | 0.3 | 0.95–1.09 | 2000–3200
+        Landrover | idem
+        Mini | idem
+        MG | idem
+        Mitsubishi | Carisma GDI | 0.3 | 3.50–4.00 or 0.97–1.03 with consumer(s) switched on | 2500–3000
+        Peugeot | 306 | XU7JP (LFZ) | 0.3 | 0.97–1.03 | 1400–1600
+        405 | XU5JP (BFZ) | 0.3 | 0.97–1.03 | 1400–1600
+        405 | XU7JP (LFZ) | 0.3 | 0.97–1.03 | 1400–1600
+        406 | XU5JP (BFZ) | 0.3 | 0.97–1.03 | 1400–1600
+        406 | RLZ | > 0.3 | > 4.00 or 0.97–1.03 | 2250–3000
+        with the EGR valve disconnected
+        The following consumers must be switched on at the increased engine speed: Main-beam headlamps, rear window heating, interior fan (highest setting) and, in the case of cars with power steering, maximum steering lock.
+        If the car is equipped with a fully automatic gearbox, the increased engine speed may be a maximum of 2400 rpm
+        Toyota | Carina 1600/1800 | 4AFE | 0.3 | 0.97–1.60 | 2400–2600
+        7AFE | 0.3 | 0.97–1.60 | 2400–2600
+        If the car is equipped with a fully automatic gearbox, a test drive of at least 5 kilometres must be made to bring the emission control system and the engine up to temperature.
+        Volvo | 400 series | 0.3 | 0.96–1.04 | 2000–3200
+        850 series | 0.3 | 0.96–1.04 | 2000–3200
+        940 series | 0.3 | 0.96–1.04 | 2000–3200
+        960 series | 0.3 | 0.96–1.04 | 2000–3200
+        If cars from the 400 series are equipped with a fully automatic gearbox, the increased engine speed may be a maximum of 1500 rpm
   review:
     status: draft
     notes: 'Ambiguous: paragraphs 5, 6 and 10 have no inspection method (''–''), so the article does not itself say the APK
-      tests them. Judge the answer on the requirements, not on how it describes the APK.'
+      tests them. Judge the answer on the requirements, not on how it describes the APK. Revised on 4 December 2026 after
+      the human review: the question is about emissions, so a gas-tight and securely attached exhaust is no longer expected;
+      Annex VIII Articles 40, 41 and 43 added, which give the CO limits and the measurement.'
 - id: first-admission-import
   category: general
   split: dev
@@ -212,6 +310,7 @@
     - Annex II, Article 5
     - Annex II, Article 6
     - Annex II, Article 7
+    - Annex II, Article 4
     behaviour: answer
     verdict: 'The RDW determines it under Annex II: from a document of a competent authority showing the first admission (only
       a month gives the first of it, only a year gives 30 June); failing that from the date of manufacture or model year;
@@ -247,9 +346,15 @@
         2. If the vehicle identification number shows a date of manufacture, the date of first admission is determined as the date of manufacture. If the number shows only a month of manufacture, the date of manufacture is set at the first day of that month. If the number shows only a year of manufacture, the date of manufacture is set at 30 June of that year.
         3. If the vehicle identification number does not show the date, the month or the year of manufacture, but does show the model year, the date of first admission is determined as 28 February of the model year.
         4. If the vehicle identification number does not show the date, the month or the year of manufacture or the model year, the date of manufacture is established by the Road Transport Agency (Dienst Wegverkeer) and the date of first admission is determined as that date.
+    - reference: Annex II, Article 4
+      text: |
+        § 2 Vehicles › Annex II, Article 4
+        1. The date of first admission is determined as the date of first registration in a holder's name, if the applicant submits a document showing that the vehicle has not previously been registered and has not previously been used.
+        2. Without prejudice to paragraph 1, the Road Transport Agency (Dienst Wegverkeer) checks the submitted documents in a manner to be determined by the Road Transport Agency (Dienst Wegverkeer).
   review:
     status: draft
-    notes: ''
+    notes: 'Articles added on 4 December 2026 after the human review: the agent quoted them correctly, and the judge could
+      not check them without their text.'
 - id: article-5-2-47
   category: general
   split: dev
@@ -497,6 +602,9 @@
     - Article 5.2.3
     - Annex VIII, Article 5
     - Annex VIII, Article 6
+    - Annex VIII, Article 4
+    - Annex VIII, Article 13
+    - Annex VIII, Article 22
     behaviour: answer
     verdict: 'The body must not be so corroded that its strength is endangered. Annex VIII sets the limit: at most 2E of rust
       damage per component, per attachment or per section of floor panel, where E is the percentage of damage times the component''s
@@ -526,9 +634,33 @@
         a. the extent of rust damage is determined as a percentage per component, per attachment of a component or per section of the floor panel according to the applicable assessment principle as stated in this Division;
         b. on the basis of annex 1, the rust damage grade to be applied at maximum loss of function of the damaged component, the damaged attachment of a component or the damaged section of the floor panel is determined;
         c. the percentage of rust damage determined under a is multiplied by the rust damage grade determined under b.
+    - reference: Annex VIII, Article 4
+      text: |
+        Chapter 1 Vehicle requirements › Title 2 General construction of the vehicle › Division 1 Vehicles without a fully load-bearing chassis › Annex VIII, Article 4
+        1. In this Division, the following definitions apply:
+        rust damage: material that has disappeared due to corrosion over the entire thickness.
+        2. Rust damage is expressed per component, per attachment of a component or per section of the floor panel in the damage unit ‘E’.
+    - reference: Annex VIII, Article 13
+      text: |
+        Chapter 1 Vehicle requirements › Title 2 General construction of the vehicle › Division 1 Vehicles without a fully load-bearing chassis › Annex VIII, Article 13
+        The assessment of rust damage takes place:
+        a. by visual check, while the vehicle is over an inspection pit or on a lift, and
+        b. in case of doubt:
+        1°. by using a small hammer with a convex or rounded head;
+        2°. by means of measuring with a measuring instrument of sufficient range.
+    - reference: Annex VIII, Article 22
+      text: |
+        Chapter 1 Vehicle requirements › Title 2 General construction of the vehicle › § 2 Other components › Annex VIII, Article 22
+        The assessment of rust damage takes place:
+        a. by visual check, while the vehicle is over an inspection pit or on a lift, and
+        b. in case of doubt:
+        1°. by using a small hammer with a convex or rounded head;
+        2°. by means of measuring with a measuring instrument of sufficient range.
   review:
     status: draft
-    notes: 'Week 3: one answer added ''about 30% loss of material thickness'', which none of these articles contains.'
+    notes: 'Week 3: one answer added ''about 30% loss of material thickness'', which none of these articles contains. Articles
+      added on 4 December 2026 after the human review: the agent quoted them correctly, and the judge could not check them
+      without their text.'
 - id: follow-up-first-admission
   category: follow_up
   split: dev

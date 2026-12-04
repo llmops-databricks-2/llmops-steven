@@ -21,6 +21,7 @@ from vehicle_rules.evaluation import (
     evaluation_rows,
     expected_behaviour,
     finished,
+    grounded_in_article,
     judge_model,
     load_cases,
     load_review_sheet,
@@ -112,9 +113,11 @@ def last_trace() -> Trace:
     ("text", "references"),
     [
         ("Article 5.2.47 § 3 states", {(None, "5.2.47")}),
-        ("see Annex VIII, Articles 30 to 32", {("VIII", "30")}),
+        ("see Annex VIII, Articles 30 to 32", {("VIII", "30"), ("VIII", "31"), ("VIII", "32")}),
+        ("see Annex VIII Art. 4 & 6, and Art. 13/22", {("VIII", "4"), ("VIII", "6"), (None, "13"), (None, "22")}),
+        ("Article 5.2.47 § 3 and 5.2.42", {(None, "5.2.47"), (None, "5.2.42")}),
         ("Article 93 of Annex VIII", {("VIII", "93")}),
-        ("Annex VIII Art. 93, and Annex VIII Arts 91-95", {("VIII", "93"), ("VIII", "91")}),
+        ("Annex VIII Art. 93, and Annex VIII Arts 91-95", {("VIII", str(n)) for n in range(91, 96)}),
         ("Art. 5.2.42 (3), and 5.2.11, paragraph 3", {(None, "5.2.42"), (None, "5.2.11")}),
         ("What does article 999 require?", {(None, "999")}),
         ("first admitted on 02-10-1987, at 55%, version 1.2.3.4", set()),
@@ -204,6 +207,13 @@ def test_a_declined_question_gets_no_amount(answer: str, passes: bool) -> None:
     """Out of scope means no figure, not a guess."""
     expectations = {"behaviour": "decline", "expected_articles": []}
     assert expected_behaviour(outputs=answer, expectations=expectations, trace=None).value is passes
+
+
+def test_the_groundedness_judge_counts_the_cars_register_facts_as_given() -> None:
+    """In the first run it called a car's make and date made up, because the question only had the plate."""
+    instructions = grounded_in_article("databricks:/m").instructions
+    assert "vehicle register" in instructions
+    assert "only has the plate" in instructions
 
 
 def test_the_judges_use_the_course_model_and_every_scorer_has_its_own_name() -> None:

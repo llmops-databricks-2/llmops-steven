@@ -128,12 +128,26 @@ Reference = tuple[str | None, str]
 
 # "Annex VIII, Article 93", "Annex VIII Art. 93", "Annex VIII, Articles 30 to 32", "Article 93 of Annex VIII", "Article
 # 5.2.47", "article 999", "Art. 5.2.47", and a bare number with two dots, such as 5.2.47.
+# A list of numbers after the word counts too: "Art. 4 & 6", "Art. 13/22", "Articles 30 to 32", "Arts 91-95".
 _WORD = r"(?:Articles?|Arts?\.?)"
-_ANNEX_FIRST = re.compile(rf"\bAnnex\s+([IVXLC]+)\s*,?\s*{_WORD}\s+(\d+[a-z]*)", re.IGNORECASE)
-_ANNEX_LAST = re.compile(rf"\b{_WORD}\s+(\d+[a-z]*)\s+of\s+Annex\s+([IVXLC]+)", re.IGNORECASE)
-_ARTICLE = re.compile(rf"\b{_WORD}\s+(\d+(?:\.\d+)*[a-z]*)", re.IGNORECASE)
+_NUMBER = r"\d+(?:\.\d+)*[a-z]*"
+_SEPARATOR = r"\s*(?:,|&|/|\band\b|\bto\b|-|–|‑)\s*"
+_NUMBERS = rf"{_NUMBER}(?:{_SEPARATOR}{_NUMBER})*"
+_ANNEX_FIRST = re.compile(rf"\bAnnex\s+([IVXLC]+)\s*,?\s*{_WORD}\s+({_NUMBERS})", re.IGNORECASE)
+_ANNEX_LAST = re.compile(rf"\b{_WORD}\s+({_NUMBERS})\s+of\s+Annex\s+([IVXLC]+)", re.IGNORECASE)
+_ARTICLE = re.compile(rf"\b{_WORD}\s+({_NUMBERS})", re.IGNORECASE)
+MAX_RANGE = 20
 _DOTTED = re.compile(r"(?<![\w.])(\d+\.\d+\.\d+[a-z]*)(?![\w.]|\.\d)")
 _AMOUNT = re.compile(r"(€|\beur(o|os)?\b)\s*\d|\d[\d.,]*\s*(€|\beur(o|os)?\b)", re.IGNORECASE)
+
+
+def _numbers(listed: str) -> list[str]:
+    """Return the article numbers of a list such as "4 & 6" or "13/22"; a range such as "30 to 32" gives each."""
+    numbers = [number.lower() for number in re.findall(_NUMBER, listed)]
+    for start, end in re.findall(r"(\d+)(?=\s*(?:\bto\b|-|–|‑)\s*(\d+)(?![\d.]))", listed):
+        if 0 < int(end) - int(start) <= MAX_RANGE:
+            numbers += [str(n) for n in range(int(start) + 1, int(end))]
+    return numbers
 
 
 def article_references(text: str) -> set[Reference]:
@@ -141,9 +155,10 @@ def article_references(text: str) -> set[Reference]:
     found: set[Reference] = set()
     for pattern, annex_group, article_group in ((_ANNEX_FIRST, 1, 2), (_ANNEX_LAST, 2, 1)):
         for match in pattern.finditer(text):
-            found.add((match.group(annex_group).upper(), match.group(article_group).lower()))
+            annex = match.group(annex_group).upper()
+            found |= {(annex, number) for number in _numbers(match.group(article_group))}
         text = pattern.sub(" ", text)
-    found |= {(None, match.group(1).lower()) for match in _ARTICLE.finditer(text)}
+    found |= {(None, number) for match in _ARTICLE.finditer(text) for number in _numbers(match.group(1))}
     found |= {(None, match.group(1).lower()) for match in _DOTTED.finditer(text)}
     return found
 
@@ -286,8 +301,11 @@ def grounded_in_article(model: str) -> Scorer:
             + _EVIDENCE
             + " Return ungrounded if the answer states a rule, number, date, limit or inspection practice that the "
             "articles do not contain, or anything listed under must_not; grounded if every such claim is in the "
-            "articles or is a fact of the car given in the question; uncertain only if the articles given are not "
-            "enough to tell. Facts of the car, general advice to check with an expert, and saying that something is "
+            "articles or is a fact of the car; uncertain only if the articles given are not enough to tell. The facts "
+            "of the car, such as its make, model, dates of admission and registration, seats, doors and fuel, come "
+            "from the vehicle register, which the agent looks up from the plate: they count as given, even when the "
+            "question only has the plate. Facts of the car, general advice to check with an expert, and saying that "
+            "something is "
             "not covered are not claims about the rules. For a question that needs no article, such as one outside "
             "the regulation, an answer that makes no claims about rules is grounded."
         ),
