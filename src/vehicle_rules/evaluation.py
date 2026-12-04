@@ -10,17 +10,24 @@ must themselves be checked against a person's verdicts. A code scorer returns No
 which MLflow leaves out of its mean. An answer is the agent's final text; a trace is that of its last turn.
 """
 
+import json
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
+import mlflow
 import yaml
 from mlflow.entities import Feedback, SpanType, Trace
 from mlflow.genai.judges import make_judge
 from mlflow.genai.scorers import Scorer, scorer
 
 from vehicle_rules.config import ProjectConfig
+from vehicle_rules.memory import new_session_id
 from vehicle_rules.vehicles import find_plate
+
+if TYPE_CHECKING:
+    from vehicle_rules.serving import VehicleRulesResponsesAgent
 
 CASES_FILE = Path("evaluation") / "cases.yml"
 SPLITS = ("dev", "holdout")
@@ -80,15 +87,38 @@ def load_cases(path: str | Path = CASES_FILE, split: str | None = None) -> list[
     return [case for case in cases if split is None or case["split"] == split]
 
 
-def evaluation_rows(cases: list[Case]) -> list[dict[str, Any]]:
-    """Return the cases as rows of mlflow.genai.evaluate: the inputs go to the agent, the rest to the scorers."""
+def evaluation_rows(cases: list[Case], repeats: dict[str, int] | None = None) -> list[dict[str, Any]]:
+    """Return the cases as rows of mlflow.genai.evaluate: the inputs go to the agent, the rest to the scorers.
+
+    A case named in repeats is run that many times, to see how much its answer varies; run numbers its rows.
+    """
+    repeats = repeats or {}
     return [
         {
             "inputs": case["inputs"],
-            "expectations": case["expectations"] | {"case_id": case["id"], "category": case["category"]},
+            "expectations": case["expectations"] | {"case_id": case["id"], "category": case["category"], "run": run},
         }
         for case in cases
+        for run in range(1, repeats.get(case["id"], 1) + 1)
     ]
+
+
+def make_predict_fn(agent: "VehicleRulesResponsesAgent") -> Callable[[str, list[str]], str]:
+    """Return the function that runs a case: its earlier questions, then its question, in a new session."""
+
+    def ask(question: str, session_id: str) -> str:
+        request = {"input": [{"role": "user", "content": question}], "custom_inputs": {"session_id": session_id}}
+        return agent.predict(request).output[0].content[0]["text"]
+
+    @mlflow.trace(name="evaluation_case", span_type=SpanType.CHAIN)
+    def predict(question: str, history: list[str]) -> str:
+        """Answer a case's question after its earlier ones; one trace holds every turn of the case."""
+        session_id = new_session_id()
+        for earlier in history:
+            ask(earlier, session_id)
+        return ask(question, session_id)
+
+    return predict
 
 
 # The tools the agent defines itself; any other tool is Genie's, through MCP.
@@ -96,11 +126,12 @@ LOCAL_TOOLS = {"plate_lookup", "search_regulations", "get_article"}
 
 Reference = tuple[str | None, str]
 
-# "Annex VIII, Article 93", "Annex VIII, Articles 30 to 32", "Article 93 of Annex VIII", "Article 5.2.47", "article
-# 999", "Art. 5.2.47", and a bare number with two dots, such as 5.2.47.
-_ANNEX_FIRST = re.compile(r"\bAnnex\s+([IVXLC]+)\s*,?\s*Articles?\s+(\d+[a-z]*)", re.IGNORECASE)
-_ANNEX_LAST = re.compile(r"\bArticles?\s+(\d+[a-z]*)\s+of\s+Annex\s+([IVXLC]+)", re.IGNORECASE)
-_ARTICLE = re.compile(r"\b(?:Articles?|Art\.)\s+(\d+(?:\.\d+)*[a-z]*)", re.IGNORECASE)
+# "Annex VIII, Article 93", "Annex VIII Art. 93", "Annex VIII, Articles 30 to 32", "Article 93 of Annex VIII", "Article
+# 5.2.47", "article 999", "Art. 5.2.47", and a bare number with two dots, such as 5.2.47.
+_WORD = r"(?:Articles?|Arts?\.?)"
+_ANNEX_FIRST = re.compile(rf"\bAnnex\s+([IVXLC]+)\s*,?\s*{_WORD}\s+(\d+[a-z]*)", re.IGNORECASE)
+_ANNEX_LAST = re.compile(rf"\b{_WORD}\s+(\d+[a-z]*)\s+of\s+Annex\s+([IVXLC]+)", re.IGNORECASE)
+_ARTICLE = re.compile(rf"\b{_WORD}\s+(\d+(?:\.\d+)*[a-z]*)", re.IGNORECASE)
 _DOTTED = re.compile(r"(?<![\w.])(\d+\.\d+\.\d+[a-z]*)(?![\w.]|\.\d)")
 _AMOUNT = re.compile(r"(€|\beur(o|os)?\b)\s*\d|\d[\d.,]*\s*(€|\beur(o|os)?\b)", re.IGNORECASE)
 
@@ -118,9 +149,29 @@ def article_references(text: str) -> set[Reference]:
 
 
 def _spans(trace: Trace | None, span_type: str | None = None) -> list[Any]:
-    """Return a trace's spans, of one type if given."""
-    spans = trace.data.spans if trace else []
+    """Return a trace's spans in the order they started, of one type if given."""
+    spans = sorted(trace.data.spans, key=lambda span: span.start_time_ns) if trace else []
     return [span for span in spans if span_type is None or span.span_type == span_type]
+
+
+def _last(trace: Trace | None, name: str) -> Any:  # noqa: ANN401
+    """Return the last span of a name: the case's own turn when a follow-up's trace holds earlier turns too."""
+    return next((span for span in reversed(_spans(trace)) if span.name == name), None)
+
+
+def _parsed(value: object) -> object:
+    """Return a span's input or output as a value: Unity Catalog can return it as JSON text."""
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return value
+    return value
+
+
+def _text(outputs: object) -> str:
+    """Return an answer's text, given as text or as the turn span's {"answer": ...}."""
+    return outputs.get("answer", "") if isinstance(outputs, dict) else str(outputs or "")
 
 
 def _true(value: object) -> bool:
@@ -129,19 +180,29 @@ def _true(value: object) -> bool:
 
 
 @scorer
-def cites_expected_article(outputs: str, expectations: dict[str, Any]) -> bool | None:
+def cites_expected_article(outputs: object, expectations: dict[str, Any]) -> bool | None:
     """Check that the answer names at least one of the articles it should rest on; None if it expects none."""
     expected = set().union(*(article_references(ref) for ref in expectations["expected_articles"]))
-    return bool(expected & article_references(outputs)) if expected else None
+    return bool(expected & article_references(_text(outputs))) if expected else None
 
 
 def make_cited_articles_exist(known: set[Reference]) -> Scorer:
     """Return a scorer that fails an answer naming an article the regulation does not have."""
+    in_annexes = {article for annex, article in known if annex}
+
+    def exists(reference: Reference) -> bool:
+        """Tell whether an article exists: a bare number may name an annex article loosely, as "Art. 93"."""
+        annex, article = reference
+        return reference in known or (annex is None and "." not in article and article in in_annexes)
 
     @scorer(name="cited_articles_exist")
-    def cited_articles_exist(outputs: str) -> Feedback:
-        """Check that every article the answer names is in the regulation; an answer that names none passes."""
-        invented = sorted(f"{annex or ''}:{article}" for annex, article in article_references(outputs) - known)
+    def cited_articles_exist(inputs: dict[str, Any], outputs: object) -> Feedback:
+        """Check that every article the answer names is in the regulation, apart from those the question names.
+
+        An answer that names none passes. An article the question asks about may be named to say it does not exist.
+        """
+        cited = article_references(_text(outputs)) - article_references(_parsed(inputs).get("question", ""))
+        invented = sorted(f"{annex or ''}:{article}" for annex, article in cited if not exists((annex, article)))
         rationale = f"Not in the regulation: {', '.join(invented)}" if invented else "Every cited article exists."
         return Feedback(value=not invented, rationale=rationale)
 
@@ -151,36 +212,37 @@ def make_cited_articles_exist(known: set[Reference]) -> Scorer:
 @scorer
 def finished(trace: Trace) -> bool | None:
     """Check that the turn ended with an answer, not at the limit of steps."""
-    agent = next((span for span in _spans(trace, SpanType.AGENT) if span.name == "vehicle_rules_agent"), None)
+    agent = _last(trace, "vehicle_rules_agent")
     return _true(agent.attributes.get("finished")) if agent else None
 
 
 @scorer
-def used_plate_facts(inputs: dict[str, Any], outputs: str, trace: Trace) -> Feedback | None:
+def used_plate_facts(inputs: dict[str, Any], outputs: object, trace: Trace) -> Feedback | None:
     """Check that a plate in the question was looked up, and that a car found is answered for by its year."""
     if not find_plate(inputs["question"]):
         return None
-    lookup = next((span for span in _spans(trace) if span.name == "plate_lookup"), None)
+    lookup = _last(trace, "plate_lookup")
     if lookup is None:
         return Feedback(value=False, rationale="The question has a plate, but no lookup ran.")
     if not _true(lookup.attributes.get("found")):
         return Feedback(value=True, rationale="The car was looked up and not found.")
-    year = str((lookup.outputs or {}).get("first_admission_date", ""))[:4]
-    if year and year not in outputs:
+    car = _parsed(lookup.outputs)
+    year = str(car.get("first_admission_date", ""))[:4] if isinstance(car, dict) else ""
+    if year and year not in _text(outputs):
         return Feedback(value=False, rationale=f"The car was found, but the answer does not mention {year}.")
     return Feedback(value=True, rationale=f"The car was found, and the answer uses its year {year}.")
 
 
 @scorer
-def expected_behaviour(outputs: str, expectations: dict[str, Any], trace: Trace) -> Feedback | None:
+def expected_behaviour(outputs: object, expectations: dict[str, Any], trace: Trace) -> Feedback | None:
     """Check that a fleet question went to Genie for a number, and a declined one got no amount; else None."""
     behaviour = expectations["behaviour"]
     if behaviour == "fleet_numbers":
         genie = [span.name for span in _spans(trace, SpanType.TOOL) if span.name not in LOCAL_TOOLS]
-        has_number = bool(re.search(r"\d", outputs))
+        has_number = bool(re.search(r"\d", _text(outputs)))
         return Feedback(value=bool(genie) and has_number, rationale=f"Genie tools: {genie}; a number: {has_number}.")
     if behaviour == "decline":
-        amount = _AMOUNT.search(outputs)
+        amount = _AMOUNT.search(_text(outputs))
         return Feedback(value=amount is None, rationale=f"Amount given: {amount.group()}" if amount else "No amount.")
     return None
 
@@ -252,3 +314,108 @@ def scorers(config: ProjectConfig, known: set[Reference]) -> list[Scorer]:
         applies_conditions(model),
         grounded_in_article(model),
     ]
+
+
+# The review: a person labels each answer, and the judges are compared with those labels.
+
+JUDGES = ("applies_conditions", "grounded_in_article")
+CODE_SCORERS = ("cites_expected_article", "cited_articles_exist", "finished", "used_plate_facts", "expected_behaviour")
+LABELS = {"applies_conditions": ("correct", "incorrect"), "grounded_in_article": ("grounded", "ungrounded")}
+_REVIEW_HEADER = """# Review of an evaluation run: the agent's answer to each case, the scorers' results and the judges' verdicts.
+#
+# For each answer, set human to your own verdict, without reading the judge's first if you can:
+#   applies_conditions   correct or incorrect: does the answer reach the case's verdict in evaluation/cases.yml?
+#   grounded_in_article  grounded or ungrounded: does it say only what the articles say?
+# Leave a label empty to skip it. suggested holds Claude's reading, as a suggestion only; it is not a label.
+
+"""
+
+
+class _Block(str):
+    """Text written as a YAML block, so that an answer keeps its lines."""
+
+
+yaml.SafeDumper.add_representer(
+    _Block, lambda dumper, text: dumper.represent_scalar("tag:yaml.org,2002:str", text, "|")
+)
+
+
+def _assessments(trace: Trace) -> dict[str, Any]:
+    """Return a trace's assessments by name, the latest of each, passing over those that failed with an error."""
+    latest: dict[str, Any] = {}
+    for assessment in sorted(trace.info.assessments, key=lambda a: a.create_time_ms or 0):
+        if getattr(assessment, "error", None) is None:
+            latest[assessment.name] = assessment
+    return latest
+
+
+def review_entries(traces: list[Trace]) -> list[dict[str, Any]]:
+    """Return one review entry per trace of an evaluation run, from what MLflow stored, with empty human labels.
+
+    The stored traces, not the evaluation's in-memory results, are the record: a scorer run again later adds to them.
+    A trace without its case's expectations is left out, and named, rather than guessed.
+    """
+    entries = []
+    for trace in traces:
+        found = _assessments(trace)
+        if "case_id" not in found:
+            print(f"Trace {trace.info.trace_id} has no case_id: score it again with its expectations.")
+            continue
+        root = next(span for span in trace.data.spans if span.parent_id is None)
+        value = {name: a.value for name, a in found.items()}
+        entries.append(
+            {
+                "case_id": value["case_id"],
+                "run": int(value.get("run") or 1),
+                "trace_id": trace.info.trace_id,
+                "question": _parsed(root.inputs)["question"],
+                "answer": _Block(_text(_parsed(root.outputs)).strip() + "\n"),
+                "checks": {name: value[name] for name in CODE_SCORERS if name in value},
+                "judges": {
+                    j: {"value": value.get(j), "rationale": getattr(found.get(j), "rationale", None)} for j in JUDGES
+                },
+                "suggested": dict.fromkeys(JUDGES),
+                "human": dict.fromkeys(JUDGES),
+                "notes": "",
+            }
+        )
+    return sorted(entries, key=lambda e: (e["case_id"], e["run"]))
+
+
+def run_traces(experiment_id: str, run_id: str) -> list[Trace]:
+    """Return the traces of an evaluation run, with their assessments."""
+    return mlflow.search_traces(locations=[experiment_id], run_id=run_id, return_type="list")
+
+
+def write_review_sheet(entries: list[dict[str, Any]], path: str | Path) -> None:
+    """Write the entries as a review sheet, for a person to fill in the human labels."""
+    with Path(path).open("w") as f:
+        f.write(_REVIEW_HEADER)
+        yaml.safe_dump(entries, f, sort_keys=False, allow_unicode=True, width=120)
+
+
+def load_review_sheet(path: str | Path) -> list[dict[str, Any]]:
+    """Return the entries of a review sheet, refusing a label that is not one of its judge's."""
+    with Path(path).open() as f:
+        entries = yaml.safe_load(f)
+    for entry in entries:
+        for judge, label in entry["human"].items():
+            if label is not None and label not in LABELS[judge]:
+                raise ValueError(
+                    f"{entry['case_id']} run {entry['run']}: {judge} {label!r} is not one of {LABELS[judge]}"
+                )
+    return entries
+
+
+def agreement(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Compare each judge with the human labels: how many were labelled, how many agree, and which do not."""
+    summary = {}
+    for judge in JUDGES:
+        labelled = [e for e in entries if e["human"][judge] is not None]
+        differ = [
+            {"case_id": e["case_id"], "run": e["run"], "judge": e["judges"][judge]["value"], "human": e["human"][judge]}
+            for e in labelled
+            if e["judges"][judge]["value"] != e["human"][judge]
+        ]
+        summary[judge] = {"labelled": len(labelled), "agree": len(labelled) - len(differ), "disagreements": differ}
+    return summary

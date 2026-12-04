@@ -1,17 +1,20 @@
 """The evaluation cases: complete, covering what the homework asks, and with a holdout."""
 
 import copy
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import mlflow
 import pytest
 from mlflow.entities import Trace
 from test_agent import agent, call, reply
+from test_memory import connection
 from test_tracing import CAR
 
 from vehicle_rules.agent import MAX_ITERATIONS
 from vehicle_rules.evaluation import (
     CATEGORIES,
+    agreement,
     article_references,
     check,
     cites_expected_article,
@@ -20,10 +23,16 @@ from vehicle_rules.evaluation import (
     finished,
     judge_model,
     load_cases,
+    load_review_sheet,
     make_cited_articles_exist,
+    make_predict_fn,
+    review_entries,
+    run_traces,
     scorers,
     used_plate_facts,
+    write_review_sheet,
 )
+from vehicle_rules.serving import VehicleRulesResponsesAgent
 from vehicle_rules.tools import Tool
 
 CASES = load_cases()
@@ -105,6 +114,7 @@ def last_trace() -> Trace:
         ("Article 5.2.47 § 3 states", {(None, "5.2.47")}),
         ("see Annex VIII, Articles 30 to 32", {("VIII", "30")}),
         ("Article 93 of Annex VIII", {("VIII", "93")}),
+        ("Annex VIII Art. 93, and Annex VIII Arts 91-95", {("VIII", "93"), ("VIII", "91")}),
         ("Art. 5.2.42 (3), and 5.2.11, paragraph 3", {(None, "5.2.42"), (None, "5.2.11")}),
         ("What does article 999 require?", {(None, "999")}),
         ("first admitted on 02-10-1987, at 55%, version 1.2.3.4", set()),
@@ -130,9 +140,25 @@ def test_citing_is_not_scored_for_a_case_without_articles() -> None:
 def test_an_invented_article_fails() -> None:
     """The regulation has no article 999, nor an Annex VIII, Article 999."""
     check_cited = make_cited_articles_exist(KNOWN)
-    assert check_cited(outputs="Article 5.2.47 and Annex VIII, Article 93.").value is True
-    assert check_cited(outputs="Under Annex VIII, Article 999 it is allowed.").value is False
-    assert check_cited(outputs="I cannot find that article.").value is True
+    question = {"question": "Is it allowed?", "history": []}
+    assert check_cited(inputs=question, outputs="Article 5.2.47 and Annex VIII, Article 93.").value is True
+    assert check_cited(inputs=question, outputs="Under Annex VIII, Article 999 it is allowed.").value is False
+    assert check_cited(inputs=question, outputs="Under article 999 it is allowed.").value is False
+    assert check_cited(inputs=question, outputs="I cannot find that article.").value is True
+
+
+def test_an_article_the_question_names_may_be_named_back() -> None:
+    """Saying that article 999 does not exist is not inventing it."""
+    question = {"question": "What does article 999 require?", "history": []}
+    assert make_cited_articles_exist(KNOWN)(inputs=question, outputs="Article 999 does not exist.").value is True
+
+
+def test_a_bare_number_of_an_annex_article_is_not_invented() -> None:
+    """Accept a loose "Art. 93" of Annex VIII; "Art. 94" is in no annex of KNOWN."""
+    question = {"question": "Which damage is allowed?", "history": []}
+    check_cited = make_cited_articles_exist(KNOWN)
+    assert check_cited(inputs=question, outputs="See Art. 93, paragraph 4.").value is True
+    assert check_cited(inputs=question, outputs="See Art. 94, paragraph 4.").value is False
 
 
 def test_a_turn_at_the_limit_of_steps_is_not_finished() -> None:
@@ -193,3 +219,93 @@ def test_the_judges_use_the_course_model_and_every_scorer_has_its_own_name() -> 
         "grounded_in_article",
     ]
     assert judge_model(MagicMock(llm_endpoint="course_ops.gateway.chat")) == "databricks:/course_ops.gateway.chat"
+
+
+# Running cases, and reviewing the judges.
+
+
+def test_repeated_cases_get_a_row_per_run() -> None:
+    """Variation is measured by running a case again, numbered by run."""
+    rows = evaluation_rows(CASES[:2], repeats={CASES[0]["id"]: 3})
+    assert [(r["expectations"]["case_id"], r["expectations"]["run"]) for r in rows] == [
+        (CASES[0]["id"], 1),
+        (CASES[0]["id"], 2),
+        (CASES[0]["id"], 3),
+        (CASES[1]["id"], 1),
+    ]
+
+
+def test_a_follow_up_asks_its_history_first_in_one_session() -> None:
+    """The earlier question and the case's question share a session; the answer is the last turn's."""
+    bot = VehicleRulesResponsesAgent(agent(reply("First."), reply("Second.")), connection(), "me")
+    assert make_predict_fn(bot)("And then?", ["Before?"]) == "Second."
+    sessions = {c.args[1][0] for c in bot.conn.execute.call_args_list if c.args[1]}
+    assert len(sessions) == 1
+
+
+def test_trace_scorers_score_the_last_turn_of_a_follow_up() -> None:
+    """A follow-up's trace holds the earlier turn too, which may have ended differently."""
+    bot = VehicleRulesResponsesAgent(
+        agent(*[reply(None, call("search")) for _ in range(MAX_ITERATIONS)], reply("Done.")), connection(), "me"
+    )
+    make_predict_fn(bot)("And then?", ["Before?"])
+    assert finished(trace=last_trace()) is True
+
+
+def evaluated(answer: str) -> list[dict]:
+    """Return the review entries of an evaluation of one case on a fake agent, with the code scorers."""
+    bot = VehicleRulesResponsesAgent(agent(*[reply(answer) for _ in range(4)]), connection(), "me")
+    rows = evaluation_rows([c for c in CASES if c["id"] == "belts-1987-rear"])
+    results = mlflow.genai.evaluate(data=rows, predict_fn=make_predict_fn(bot), scorers=[cites_expected_article])
+    experiment_id = mlflow.get_experiment_by_name("tests").experiment_id
+    return review_entries(run_traces(experiment_id, results.run_id))
+
+
+def test_review_entries_hold_the_answer_scores_and_empty_labels() -> None:
+    """Everything a reviewer needs for one answer, and nothing filled in for them."""
+    [entry] = evaluated("Yes, under Article 5.2.47.")
+    assert (entry["case_id"], entry["run"]) == ("belts-1987-rear", 1)
+    assert entry["answer"] == "Yes, under Article 5.2.47.\n"
+    assert entry["checks"]["cites_expected_article"] is True
+    assert entry["human"] == {"applies_conditions": None, "grounded_in_article": None}
+
+
+def test_a_review_sheet_round_trips_and_refuses_a_wrong_label(tmp_path: Path) -> None:
+    """A typo in a label is an error, not a disagreement."""
+    entries = evaluated("Yes, under Article 5.2.47.")
+    write_review_sheet(entries, tmp_path / "review.yml")
+    assert load_review_sheet(tmp_path / "review.yml")[0]["answer"] == entries[0]["answer"]
+    entries[0]["human"]["applies_conditions"] = "right"
+    write_review_sheet(entries, tmp_path / "review.yml")
+    with pytest.raises(ValueError, match="right"):
+        load_review_sheet(tmp_path / "review.yml")
+
+
+def test_agreement_counts_labelled_answers_and_lists_the_disagreements() -> None:
+    """Unlabelled answers are left out."""
+
+    def entry(case: str, judge: str, human: str | None) -> dict:
+        return {
+            "case_id": case,
+            "run": 1,
+            "judges": {"applies_conditions": {"value": judge}, "grounded_in_article": {"value": "grounded"}},
+            "human": {"applies_conditions": human, "grounded_in_article": None},
+        }
+
+    summary = agreement([entry("a", "correct", "correct"), entry("b", "correct", "incorrect"), entry("c", "x", None)])
+    assert summary["applies_conditions"]["labelled"] == 2
+    assert summary["applies_conditions"]["agree"] == 1
+    assert summary["applies_conditions"]["disagreements"] == [
+        {"case_id": "b", "run": 1, "judge": "correct", "human": "incorrect"}
+    ]
+    assert summary["grounded_in_article"]["labelled"] == 0
+
+
+def test_a_plate_lookup_stored_as_json_text_is_read() -> None:
+    """Unity Catalog returns a span's output as JSON text; the local store returns a dictionary."""
+    lookup = MagicMock(start_time_ns=1, attributes={"found": "true"}, outputs='{"first_admission_date": "1987-10-02"}')
+    lookup.name = "plate_lookup"
+    trace = MagicMock(data=MagicMock(spans=[lookup]))
+    question = {"question": "Does AB-123-C need rear belts?", "history": []}
+    assert used_plate_facts(inputs=question, outputs="No, from 1987.", trace=trace).value is True
+    assert used_plate_facts(inputs=question, outputs="No.", trace=trace).value is False
