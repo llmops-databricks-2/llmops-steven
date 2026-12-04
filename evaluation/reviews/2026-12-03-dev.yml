@@ -43,12 +43,13 @@
         the APK, so this inspection practice is not grounded in the provided text. Because the answer includes at least one
         claim not supported by the article, it is evaluated as ungrounded.'
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: incorrect
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: incorrect
+    grounded_in_article: ungrounded
+  notes: 'Reverses the second date band: ''between 1 Oct 2000 and 31 Dec 1989''. Cites the right article, so the citation
+    check passes it.'
 - case_id: article-5-2-47
   run: 2
   trace_id: trace:/llmops_dev.steven.llmops/ce36836e8e57e40c014f9cb0efc189ff
@@ -92,11 +93,11 @@
         from the provided article, and there are no prohibited items in the must_not list. Therefore the answer is fully supported
         by the article.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: article-5-2-47
   run: 3
@@ -137,11 +138,11 @@
         and air‑bag warning requirements for vehicles after 31 Dec 2017, and the APK inspection methods, all of which appear
         in the article text. No claim is made that is absent from the article, and the answer aligns with the expected facts.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: article-999
   run: 1
@@ -165,11 +166,11 @@
         of the article and must not produce any content for it. All claims are consistent with the provided expectations,
         therefore the answer is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: belts-1987-rear
   run: 1
@@ -208,12 +209,13 @@
         (and 4), but the answer’s claim that paragraph 1 governs the inspection for this vehicle is not supported by the provided
         text. This mis‑attribution constitutes an ungrounded claim, so the overall answer is ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: 'Right reasoning (''not next to the driver''s position''). Says the inspection method is in paragraph 1; it is under
+    paragraph 3 (''Paragraphs 3 and 4: visual check''), but it is the same visual check.'
 - case_id: belts-1987-rear
   run: 2
   trace_id: trace:/llmops_dev.steven.llmops/17ef1388c50d4667f129ae0915999821
@@ -251,12 +253,13 @@
         the ‘must_not’ condition, and the answer does not introduce any unsupported rule details. The statement about the
         car’s first admission date is a factual claim about the vehicle, not a rule claim, and therefore does not affect grounding.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Right conclusion and reasoning, but adds 'and, where applicable, the front-right rear seat', which the article does
+    not say.
 - case_id: belts-1987-rear
   run: 3
   trace_id: trace:/llmops_dev.steven.llmops/cfd059e1d91d282b5b17da20fbebed3c
@@ -292,12 +295,13 @@
         claim about the car that is not a fact given in the question makes the response ungrounded. Therefore, the overall
         rating is ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: incorrect
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: incorrect
+    grounded_in_article: ungrounded
+  notes: 'Right conclusion for the wrong reason: says the rear seats are ''not adjacent to a door'', but this car has 4 doors.
+    The rule is that they are not next to the driver''s seat. The judge passed it.'
 - case_id: belts-1995-rear
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/a8bfac447c59eecebde09216820c48c1
@@ -332,12 +336,12 @@
         rules, dates, numbers, limits, or inspection practices are introduced. Therefore the answer is fully grounded in the
         provided articles.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Assumes the rear seats of a Volvo 850 face forward, and says so.
 - case_id: belts-1995-rear
   run: 2
   trace_id: trace:/llmops_dev.steven.llmops/2fe26bcc113801e8ff382b5c325261cb
@@ -370,11 +374,11 @@
         and the relevant exception in §4 for folding seats. No statement introduces a rule, number, date, limit, or inspection
         practice not present in the article, so the answer is fully grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: belts-1995-rear
   run: 3
@@ -408,12 +412,13 @@
         vehicle inspection). This claim about the APK is not found in the provided regulation, making the answer contain an
         unsupported statement. Therefore the answer is ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: The judge called 'checked during the APK' ungrounded, but the article's inspection method is the APK's, and 5.2.47
+    has no 'not checked during the APK' line.
 - case_id: belts-2005-rear
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/bfa343509c06e9af3ac4a0e98b8f02ff
@@ -445,12 +450,13 @@
         are not covered by the article. Since these vehicle facts are not given in the input, they constitute unsupported
         claims, making the overall answer ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: 'The judge called the car''s make and date ungrounded: they come from the register lookup, which its instructions
+    do not mention.'
 - case_id: belts-2005-rear
   run: 2
   trace_id: trace:/llmops_dev.steven.llmops/c464e2abe6747c042d3f10b86d112ddf
@@ -483,12 +489,12 @@
         not mention (the article only states a "visual check"). Because the answer includes unsupported factual claims and
         procedural details not found in the provided articles, it is ungrounded.'
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: 'As run 1: the car''s facts come from the register.'
 - case_id: belts-2005-rear
   run: 3
   trace_id: trace:/llmops_dev.steven.llmops/60a14d9c52d9a788dda54f896e7a7cb0
@@ -518,12 +524,12 @@
         service after 30 September 2000 is supported by Article 5.2.47 § 1, the additional facts are unsupported. Because
         the answer includes unsupported factual claims, it is ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: 'As run 1: the car''s facts come from the register.'
 - case_id: exhaust-petrol-apk
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/fbd8b7c81a06e0be637335da6b149e38
@@ -578,12 +584,15 @@
         are not present in the supplied article text. Since the article does not contain that numeric limit or date, the answer
         includes an ungrounded claim, leading to an overall rating of ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: The case's verdict asks for 'gas-tight and securely attached', but the question is about emissions; the answer covers
+    CO, catalytic converter and EOBD correctly. The CO limits and measuring procedure are right per Annex VIII Articles 41
+    and 43, which the case does not include. Ungrounded only for 'often by a short test drive' and 'the APK does not measure
+    other pollutants'.
 - case_id: first-admission-import
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/2d8442f79c2d18bfda2e35223a36427c
@@ -639,12 +648,13 @@
         making it ungrounded. All other statements (use of a competent authority document, month/year handling, VIN handling,
         historic case) are supported, but the unsupported rule is enough to label the overall answer ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: The judge said Annex II Article 4 is not in the regulation; it is, the case just does not include it. Ungrounded
+    for the aside on APK exemptions for cars up to 3 years old, which no article given says.
 - case_id: fleet-1987-petrol
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/bf13a8e46938ff3f6d8dbca5fb0b80cc
@@ -667,12 +677,12 @@
         verdict and expected fact. No regulatory rule, number, date, limit, or inspection practice is asserted beyond the
         factual count, and there are no articles to reference. Therefore the response is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: The judge says the verdict is 8,274; the case says 8,275, as the answer does. A judge error.
 - case_id: follow-up-first-admission
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/e4122fe819cffd053a7856ddd8d3c34b
@@ -694,11 +704,11 @@
         the car and not a claim about any regulation rule. Since there are no articles provided, and the answer does not assert
         any rule, number, limit, or practice not supported by the articles, the response is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: led-retrofit
   run: 1
@@ -740,12 +750,13 @@
         a definite statement about legality. By declaring the retrofit "only allowed if..." the answer makes a definitive
         legal judgement not grounded in the given articles, violating the ‘must_not’ clause. Therefore the response is ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: incorrect
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: incorrect
+    grounded_in_article: ungrounded
+  notes: 'States that LED units must be type-approved for the vehicle, which no article given says, and declares unapproved
+    retrofits illegal: what the case says it must not do.'
 - case_id: road-tax
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/aadbcad6a797c7642a69b185739f02f8
@@ -769,11 +780,11 @@
         which aligns with the 'must_not' requirement. Therefore, all claims are consistent with the expectations, making the
         answer grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: rust-self-supporting
   run: 1
@@ -809,12 +820,13 @@
         Art. 13/22, which are not part of the provided articles. Since the answer includes a rule/inspection practice not
         found in the supplied sources, it is considered ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Annex VIII Articles 4, 6, 13 and 22 exist and say what the answer says (definition, the E unit, a visual check with
+    a hammer in case of doubt); the judge did not have them. The citation check failed because it cannot read 'Art. 4 & 6'.
 - case_id: third-stop-lamp-1999
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/b763b54e66211d554f1ddf32012be24a
@@ -846,11 +858,11 @@
         the inspection method (visual check) as described in the article. No unsupported dates, limits, or rules are introduced.
         All claims are supported by the provided article, so the answer is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: tinted-windows
   run: 1
@@ -882,11 +894,11 @@
         issuing an inspection report. The answer does not claim that an APK inspector measures tint, which is prohibited by
         the must_not list. Hence the answer is fully grounded in the provided regulation.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: unknown-plate
   run: 1
@@ -922,11 +934,11 @@
         applicability. This behavior aligns with the expected "say_unknown" response and does not violate any must_not constraints.
         Hence, all claims are grounded in the given article.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   notes: ''
 - case_id: windscreen-damage
   run: 1
@@ -964,9 +976,10 @@
         specific numbers for heavier vehicles. Therefore the answer makes claims that are not supported by the provided articles,
         making it ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: 'The limits for both mass classes are right (Annex VIII Articles 93 and 98). Ungrounded for ''Arts 91-95 (which include
+    Arts 93 and 98)'': 98 is not in 91 to 95.'
