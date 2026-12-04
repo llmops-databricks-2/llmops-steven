@@ -9,14 +9,18 @@
 # MAGIC %md
 # MAGIC # Week 4: evaluate the agent
 # MAGIC
-# MAGIC The evidence for homework 02 and 03: the dev cases of `evaluation/cases.yml`, scored by the code checks and
+# MAGIC The evidence for homework 02 and 03: the cases of `evaluation/cases.yml`, scored by the code checks and
 # MAGIC the two judges of `src/vehicle_rules/evaluation.py`, a review sheet to compare the judges with a person, and
-# MAGIC the investigation of the known failure. The holdout cases are not run: they are kept for judging a change.
+# MAGIC the investigation of the known failure.
 # MAGIC
-# MAGIC Run it on serverless in the workspace, or from VS Code with `DATABRICKS_CONFIG_PROFILE=llmops-new`. A run is
+# MAGIC `EVAL_SPLIT` chooses the cases: dev (the default) while improving the agent, holdout only to judge a change.
+# MAGIC `EVAL_LABEL` names the version, such as baseline or improved, in the run and the review sheet.
+# MAGIC
+# MAGIC Run it on serverless in the workspace, or from VS Code with `DATABRICKS_CONFIG_PROFILE=llmops-new`. A dev run is
 # MAGIC 26 agent turns (the 16 dev cases, the 4 seat belt cases twice more, one earlier question of a follow-up, and
-# MAGIC one check call MLflow makes first) and 48 judge calls: roughly 350,000 tokens of the chat model. It adds its
-# MAGIC sessions to `session_messages`, and an evaluation run to the experiment.
+# MAGIC one check call MLflow makes first) and 48 judge calls: roughly 350,000 tokens of the chat model. A holdout run
+# MAGIC is 7 turns and 10 judge calls: roughly 60,000. It adds its sessions to `session_messages`, and an evaluation
+# MAGIC run to the experiment.
 
 # COMMAND ----------
 
@@ -66,16 +70,19 @@ print(f"Experiment {config.experiment_path}, version {os.environ['GIT_SHA']}, {l
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 1. Run the dev cases
+# MAGIC ## 1. Run the cases
 # MAGIC
-# MAGIC The seat belt cases run three times: in week 3 the 1987 answer was right in 4 of 8 runs.
+# MAGIC In dev, the seat belt cases run three times: in week 3 the 1987 answer was right in 4 of 8 runs.
 
 # COMMAND ----------
 
+SPLIT = os.getenv("EVAL_SPLIT", "dev")
+LABEL = os.getenv("EVAL_LABEL", "baseline")
 REPEATS = {"article-5-2-47": 3, "belts-1995-rear": 3, "belts-2005-rear": 3, "belts-1987-rear": 3}
-rows = evaluation_rows(load_cases(split="dev"), REPEATS)
+rows = evaluation_rows(load_cases(split=SPLIT), REPEATS if SPLIT == "dev" else None)
 
-with mlflow.start_run(run_name=f"evaluation-dev-{os.environ['GIT_SHA']}", tags={"split": "dev"}) as run:
+run_name = f"evaluation-{SPLIT}-{LABEL}-{os.environ['GIT_SHA']}"
+with mlflow.start_run(run_name=run_name, tags={"split": SPLIT, "label": LABEL}) as run:
     results = mlflow.genai.evaluate(data=rows, predict_fn=make_predict_fn(agent), scorers=scorers(config, known))
 
 # The stored traces are the record: a trace whose assessments failed to log is reported, not guessed.
@@ -108,7 +115,7 @@ for entry in entries:
 
 # COMMAND ----------
 
-sheet = find_cases_file().parent / "reviews" / f"{date.today().isoformat()}-dev.yml"
+sheet = find_cases_file().parent / "reviews" / f"{date.today().isoformat()}-{SPLIT}-{LABEL}.yml"
 sheet.parent.mkdir(exist_ok=True)
 write_review_sheet(entries, sheet)
 print(f"Wrote {sheet}")
