@@ -8,7 +8,7 @@ The homework: identify the tools of the use case, sketch the orchestration, conn
 | 02 | Sketch the orchestration: fixed steps, model choices, stopping conditions, failure paths | Design: see below |
 | 03 | Connect and test the tools, with custom functions and Genie through MCP | Done: see [Evidence](#evidence) |
 | 04 | Save session history in Lakebase, load it on the next turn, show that a second session is separate | Done: see [Evidence](#evidence) |
-| 05 | Submit through the pull-request process: implementation, design choices, evidence, limitations | Open: this document and pull request #4 |
+| 05 | Submit through the pull-request process: implementation, design choices, evidence, limitations | Done: this document, pull request #4, merged to `main` through #5 |
 
 ## What the agent does
 
