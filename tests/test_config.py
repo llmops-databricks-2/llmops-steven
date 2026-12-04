@@ -16,3 +16,12 @@ def test_project_config_loads_for_dev() -> None:
 
     assert cfg.full_volume_path == "llmops_dev.steven.arxiv_files"
     assert cfg.warehouse_id == "fd4639f83ff71fb7"
+
+
+def test_the_agent_is_told_to_check_each_part_of_a_condition_and_add_nothing() -> None:
+    """The two rules added after the human review of the first dev run."""
+    from vehicle_rules.config import load_config
+
+    prompt = load_config(str(PROJECT_CONFIG)).system_prompt
+    assert "check each part on its own" in prompt
+    assert "add nothing from general knowledge" in prompt
