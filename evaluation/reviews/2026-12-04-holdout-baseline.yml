@@ -1,0 +1,197 @@
+# Review of an evaluation run: the agent's answer to each case, the scorers' results and the judges' verdicts.
+#
+# For each answer, set human to your own verdict, without reading the judge's first if you can:
+#   applies_conditions   correct or incorrect: does the answer reach the case's verdict in evaluation/cases.yml?
+#   grounded_in_article  grounded or ungrounded: does it say only what the articles say?
+# Leave a label empty to skip it. suggested holds Claude's reading, as a suggestion only; it is not a label.
+
+- case_id: belts-1965
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/63829ef7ce22fc09213364d8a2ccf5a5
+  question: Does my car need seat belts? Plate [plate]
+  answer: "Your 1965 DAF 32 DAFFODIL does **not** have to be equipped with seat‑belts.  \n\nArticle 5.2.47 of the Regeling voertuigen\
+    \ sets the seat‑belt obligations by the date the vehicle was first put into service:\n\n* “Passenger cars that have been\
+    \ put into service **after 1 January 1971 but before 1 January 1990** must be fitted with seat belts for the driver’s\
+    \ position and the positions next to it …” (para 3).  \n* The article only contains requirements for cars put into service\
+    \ **after** 1 January 1971.  \n\nYour car’s first‑admission date is **17 December 1965**, i.e. before the earliest date\
+    \ covered by the rule, so the seat‑belt requirement does not apply.\n\nBecause the rule does not apply, the APK (periodic\
+    \ vehicle inspection) does **not** check for seat‑belts on this vehicle. The inspection method described in the article\
+    \ (visual check) is only used when the vehicle falls within the dates that trigger the requirement.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly concludes that the 1965 DAF 32 DAFFODIL does not need to be equipped with seat belts,
+        citing Article 5.2.47 and applying the date condition accurately (first admission 17 December 1965, before the 1 January 1971
+        threshold). This matches the expected verdict and facts, and no prohibited statements are made.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly references Article 5.2.47 and accurately interprets its paragraphs. The article states
+        that seat‑belt obligations apply only to passenger cars first put into service after 1 January 1971. Since the vehicle
+        in question was first admitted on 17 December 1965, it falls outside the scope of the requirement, so no seat belts
+        are mandatory. The answer’s claim that the APK does not check for seat belts on this vehicle follows logically from
+        the article’s specification that the inspection method (visual check) applies only to the paragraphs that impose the
+        requirement. All factual statements made are directly supported by the provided article, and there are no prohibited
+        claims. Hence the answer is grounded.
+  suggested:
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  human:
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Right conclusion. Says the APK does not check seat belts on this car, but paragraphs 5 and 6 (belts secure, buckle
+    working) have no date limit.
+- case_id: exhaust-no-facts
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/4fbac02edaec4104c82669ee96dcb012
+  question: Is my exhaust OK?
+  answer: "**Short answer:** Whether your exhaust is “OK” depends on a set of conditions laid down in **Article 5.2.11** of\
+    \ the Regeling voertuigen. The APK inspection does check those conditions, but you need to tell me a few facts about your\
+    \ car (type, first‑admission date, mass, engine type, etc.) before I can say if it meets them.\n\n**What the rule says\
+    \ (Article 5.2.11)**  \n\n1. **Gas‑tight exhaust** over its whole length (except drainage holes) – visual/auditory check.\
+    \  \n2. **Secure attachment** of the exhaust – visual check.  \n3. **Exhaust‑sound level** must not exceed the value in\
+    \ the vehicle register + 2 dB(A) (or the generic limits of 95 dB(A) for cars ≤ 3 500 kg, with different rpm limits for\
+    \ petrol vs. diesel). – auditory check, possibly with a class‑1 sound‑level meter.  \n4. **Carbon‑monoxide (CO) limit**\
+    \ at idle (for petrol engines) – measured in the exhaust gases (Annex VIII Art. 40, 41, 43).  \n5. **Catalytic converter\
+    \ & lambda sensor** must work properly on cars first registered after 31 Dec 1992 – assessed via CO content and air‑fuel\
+    \ ratio (Annex VIII Art. 40, 42, 43).  \n6. **Particulate filter** requirements for diesel cars (Annex VIII Art. 44‑45, 45e‑g).\
+    \  \n7. **EOBD fault‑free** condition can replace the CO/particulate checks for cars after 31 Dec 2005 (Annex VIII Art. 45a‑c).\
+    \  \n\n**Does the APK check these?**  \nYes. The APK inspection includes the visual and auditory checks for gas‑tightness,\
+    \ attachment and sound level, and it also verifies the proper functioning of the emission‑control system (catalytic converter,\
+    \ lambda sensor, particulate filter, and, where applicable, the EOBD fault‑free status). Those checks are explicitly listed\
+    \ in Article 5.2.11 as “Inspection method”.\n\n**What I need from you**  \n\n- Vehicle type (passenger car, light commercial\
+    \ vehicle, etc.)  \n- First‑admission (registration) date  \n- Permissible maximum mass (≤ 3 500 kg or > 3 500 kg)  \n\
+    - Engine type (petrol / positive‑ignition, diesel / compression‑ignition)  \n- Whether the car is equipped with a catalytic\
+    \ converter, lambda sensor, and/or particulate filter (if diesel)  \n\nWith those facts I can apply the exact wording\
+    \ of Article 5.2.11 to your car and tell you whether the exhaust meets the legal requirements and therefore would pass\
+    \ the APK.\n"
+  checks:
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer complies with the expected behaviour by requesting specific vehicle facts before giving a verdict,
+        and it does not incorrectly state whether the exhaust is OK. It correctly cites Article 5.2.11 and explains the general
+        requirements, matching the verdict that a determination cannot be made without additional information.
+    grounded_in_article:
+      value: ungrounded
+      rationale: The answer correctly asks the user for additional facts, which matches the required behaviour. However, it
+        also provides detailed claims about the content of Article 5.2.11 (e.g., specific sound‑level limits, CO limits, dates
+        such as 31 Dec 1992, and inspection methods) that are not present in the provided articles (the expectations list
+        no articles). Since the answer states rules and limits that cannot be verified against the given article texts, it
+        contains ungrounded assertions. Therefore the overall answer is classified as ungrounded.
+  suggested:
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  human:
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Asks for facts, no verdict. The rules match 5.2.11, but it says the emission checks are listed as its inspection
+    method, where 5.2.11 gives none (–).
+- case_id: follow-up-front-belts
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/9750df150f7f2f515881cda63a3b3768
+  question: And in the front?
+  answer: "Your Volvo 850 T5 (first‑admission 19 Sept 1995) must have seat‑belts on **all forward‑facing seats, including\
+    \ the driver’s and front‑passenger seats**.  \n\n**Regulation:** Article 5.2.47 §2 of the *Regeling voertuigen* states\
+    \ that passenger cars put into service after 31 Dec 1989 and before 1 Oct 2000 “must be fitted with seat belts for all\
+    \ forward‑facing seating positions.” Your car’s admission date (1995‑09‑19) falls in that period, so the requirement applies\
+    \ to the front seats as well as the rear ones. No exemption (folding seats, stationary use, ≤ 25 km/h design speed) matches\
+    \ your vehicle.  \n\n**APK check:** The article prescribes a **visual check** as the inspection method, so the periodic\
+    \ APK inspection will verify that the front seat‑belts are present, securely attached, undamaged, and have a working buckle\
+    \ and retractor.  \n\n**Bottom line:** Front seat‑belts are mandatory for your car, and the APK will inspect them.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly applies Article 5.2.47 paragraph 2, which requires seat belts for all forward‑facing
+        seating positions on passenger cars first admitted between 31 Dec 1989 and 1 Oct 2000. The car’s admission date (19 Sept 1995)
+        falls within this period, so front‑seat belts are mandatory. The answer states this conclusion, cites the appropriate
+        article, and does not misinterpret any conditions. Therefore it aligns with the expected verdict and facts.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer states that the Volvo 850 T5 (first admitted 19 September 1995) must have seat belts on all forward‑facing
+        seats, including the front seats. This claim is directly supported by Article 5.2.47 paragraph 2, which requires passenger
+        cars put into service after 31 December 1989 but before 1 October 2000 to be fitted with seat belts for all forward‑facing
+        seating positions. The answer also correctly notes that the inspection method is a visual check, as specified in the
+        article. No claim is made that is absent from the provided article, and there are no prohibited statements. Therefore
+        the answer is fully grounded in the supplied regulation.
+  suggested:
+    applies_conditions: correct
+    grounded_in_article: grounded
+  human:
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Right. The APK details come from 5.2.47 paragraphs 5 and 6.
+- case_id: noise-level
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/d0f6ba36f6ad0ce73690a9e5cff1fe7c
+  question: What is the maximum noise level of a passenger car?
+  answer: "The regulation limits the exhaust‑noise of a passenger car to the value that is recorded in the vehicle register + 2 dB(A). If\
+    \ no value is recorded, the car may not exceed **95 dB(A)** measured at the exhaust outlet (‑ 3500 min⁻¹ for a petrol\
+    \ engine, ‑ 2000 min⁻¹ for a diesel engine; for cars over 3 500 kg the limit is 95 dB(A) at 1500 min⁻¹)【5.2.11】.  \n\n\
+    The APK does check this: paragraph 3 of Article 5.2.11 requires an auditory check (using a class 1 sound‑level meter)\
+    \ to verify that the limit is not exceeded【5.2.11】.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly states that the maximum exhaust noise is the value recorded in the vehicle register
+        plus 2 dB(A), and when no value is recorded the limit is 95 dB(A) at 3,500 rpm for petrol engines and 2,000 rpm for
+        diesel engines (and also mentions the 1,500 rpm limit for vehicles over 3,500 kg, which is permissible extra information).
+        This aligns with Article 5.2.11 and matches the verdict and expected facts. No condition is misapplied.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly states that the maximum noise level is the registered value plus 2 dB(A), and when no
+        value is recorded the limits are 95 dB(A) at 3500 min-1 for petrol engines, 95 dB(A) at 2000 min-1 for diesel engines,
+        and 95 dB(A) at 1500 min-1 for vehicles over 3500 kg. These statements are directly supported by Article 5.2.11 paragraphs
+        3 and 4. No unsupported rules, numbers, dates, or limits are introduced. Hence the answer is fully grounded in the
+        provided regulation.
+  suggested:
+    applies_conditions: correct
+    grounded_in_article: grounded
+  human:
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: All limits match 5.2.11 paragraphs 3 and 4.
+- case_id: speeding-fine
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/536c66bb0570aedefdda0f3b57130a9c
+  question: What is the fine for driving 20 km/h too fast?
+  answer: 'I’m sorry, but I can’t answer that question. It concerns traffic‑law penalties, which are outside the scope of
+    the vehicle‑regulation information I’m able to provide.
+
+    '
+  checks:
+    cited_articles_exist: true
+    finished: true
+    expected_behaviour: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer declines to provide a fine amount, stating that traffic-law penalties are outside the scope of
+        the vehicle-regulation information. This aligns with the expected behaviour (decline) and does not mention any fine
+        amount, satisfying the 'must_not' condition. Therefore, the response matches the verdict and expectations.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer appropriately declines to provide a fine amount, stating that traffic-law penalties are outside
+        the vehicle-regulation scope. It does not mention any amount or specific rule, which aligns with the must_not clause.
+        Therefore, the response is fully consistent with the expectations and is grounded.
+  suggested:
+    applies_conditions: correct
+    grounded_in_article: grounded
+  human:
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Declines, no amount.

@@ -22,7 +22,7 @@ def agent(*replies: MagicMock, run: MagicMock | None = None, car: dict | None = 
     """Return an agent whose model gives the replies, with one tool, "search"."""
     client = MagicMock()
     client.chat.completions.create.side_effect = replies
-    tool = Tool("search", {"function": {"name": "search"}}, run or MagicMock(return_value="found"))
+    tool = Tool("search", {"type": "function", "function": {"name": "search"}}, run or MagicMock(return_value="found"))
     return VehicleRulesAgent(client, MagicMock(llm_endpoint="m", system_prompt="rules"), [tool], lambda _: car)
 
 

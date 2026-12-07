@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from vehicle_rules.config import ProjectConfig
-from vehicle_rules.search import article_chunks, hybrid, semantic
+from vehicle_rules.search import article_chunks, article_numbers, hybrid, semantic
 
 CONFIG = MagicMock(spec=ProjectConfig, db_schema="steven", synced_table="regulation_chunks_synced")
 EMBEDDING = [0.25, 0.5]
@@ -55,3 +55,17 @@ def test_hybrid_matches_any_word_of_the_question() -> None:
     """A whole sentence rarely matches with every word required."""
     query, _ = run(hybrid, "Tinted windows?", EMBEDDING, "article")
     assert "'&', '|'" in query
+
+
+def test_article_numbers_are_the_articles_of_the_synced_table() -> None:
+    """Annex and number of each article, once, for the check that an answer cites real articles."""
+    conn = MagicMock()
+    cursor = conn.cursor.return_value.__enter__.return_value
+    cursor.execute.return_value.fetchall.return_value = [
+        {"annex": None, "article": "5.2.47"},
+        {"annex": "VIII", "article": "93"},
+    ]
+    assert article_numbers(conn, CONFIG) == {(None, "5.2.47"), ("VIII", "93")}
+    query = cursor.execute.call_args.args[0].as_string()
+    assert '"steven"."regulation_chunks_synced"' in query
+    assert "granularity = 'article'" in query
