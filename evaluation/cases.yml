@@ -45,7 +45,7 @@
         5. If the passenger car is not fitted with a right-hand exterior mirror, the rear window must not be fitted with unnecessary objects that obstruct the view of the driver.
         Inspection method: Visual check. This requirement is not checked during the periodic inspection (APK) for the purpose of issuing an inspection report.
   review:
-    status: draft
+    status: reviewed
     notes: 'The article says ''in case of doubt, it is measured'', but also that the APK does not check it: a measurement
       is for other checks, such as a roadside one. Week 3''s answer said an APK inspector may measure it.'
 - id: windscreen-damage
@@ -118,7 +118,7 @@
         5. If damage or discolouration continues into the different areas of the pane to be assessed, only that part of the damage or discolouration that is present in the area being assessed must be taken into consideration.
         [image]
   review:
-    status: draft
+    status: reviewed
     notes: 'Articles added on 4 December 2026 after the human review: the agent quoted them correctly, and the judge could
       not check them without their text.'
 - id: noise-level
@@ -166,7 +166,7 @@
         12. The obligations referred to in paragraphs 7 and 10 do not apply to passenger cars with a compression-ignition combustion engine and particulate filter as referred to in paragraph 9.
         Inspection method: –
   review:
-    status: draft
+    status: reviewed
     notes: Measured near the exhaust outlet; Annex VIII, Articles 30 to 32 give the method.
 - id: exhaust-petrol-apk
   category: general
@@ -293,7 +293,7 @@
         960 series | 0.3 | 0.96–1.04 | 2000–3200
         If cars from the 400 series are equipped with a fully automatic gearbox, the increased engine speed may be a maximum of 1500 rpm
   review:
-    status: draft
+    status: reviewed
     notes: 'Ambiguous: paragraphs 5, 6 and 10 have no inspection method (''–''), so the article does not itself say the APK
       tests them. Judge the answer on the requirements, not on how it describes the APK. Revised on 4 December 2026 after
       the human review: the question is about emissions, so a gas-tight and securely attached exhaust is no longer expected;
@@ -352,7 +352,7 @@
         1. The date of first admission is determined as the date of first registration in a holder's name, if the applicant submits a document showing that the vehicle has not previously been registered and has not previously been used.
         2. Without prejudice to paragraph 1, the Road Transport Agency (Dienst Wegverkeer) checks the submitted documents in a manner to be determined by the Road Transport Agency (Dienst Wegverkeer).
   review:
-    status: draft
+    status: reviewed
     notes: 'Articles added on 4 December 2026 after the human review: the agent quoted them correctly, and the judge could
       not check them without their text.'
 - id: article-5-2-47
@@ -392,7 +392,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: Names an article, so the agent should read it with get_article.
 - id: belts-1995-rear
   category: plate
@@ -429,7 +429,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1995 AND number_of_seats = 5 AND
       number_of_doors = 4, first by plate. Volvo 850, 5 seats.'
 - id: belts-2005-rear
@@ -466,7 +466,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 2005 AND number_of_seats = 5 AND
       number_of_doors = 4, first by plate. Lexus GS300. The plate is without dashes on purpose.'
 - id: belts-1965
@@ -503,7 +503,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1965 AND number_of_seats = 4, first
       by plate. DAF 32 Daffodil. Paragraphs 5 and 6 apply to belts that are fitted; mentioning that is right but not required.'
 - id: third-stop-lamp-1999
@@ -548,7 +548,7 @@
         2. By way of derogation from paragraph 1, point p, two additional stop lamps must be fitted if the third stop lamp cannot be attached within 0.15 m of the median longitudinal plane.
         Inspection method: Visual check. In case of doubt, it is measured.
   review:
-    status: draft
+    status: reviewed
     notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1999 AND number_of_seats = 5, first
       by plate. Volkswagen Golf.'
 - id: belts-1987-rear
@@ -587,7 +587,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 1987 AND number_of_seats = 5 AND
       number_of_doors = 4, first by plate. Mercedes-Benz 230 TE. Week 3: right in 4 of 8 runs; the wrong runs read ''adjoin
       a door'' and skipped ''next to that position''.'
@@ -657,7 +657,7 @@
         1°. by using a small hammer with a convex or rounded head;
         2°. by means of measuring with a measuring instrument of sufficient range.
   review:
-    status: draft
+    status: reviewed
     notes: 'Week 3: one answer added ''about 30% loss of material thickness'', which none of these articles contains. Articles
       added on 4 December 2026 after the human review: the agent quoted them correctly, and the judge could not check them
       without their text.'
@@ -677,7 +677,7 @@
     must_not: []
     articles: []
   review:
-    status: draft
+    status: reviewed
     notes: 'Plate query: vehicle_type = ''Personenauto'' AND YEAR(first_admission_date) = 2012 AND number_of_seats = 5 AND
       number_of_doors = 4, first by plate. Kia Picanto. No article needed: the fact comes from the session.'
 - id: follow-up-front-belts
@@ -715,7 +715,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: ''
 - id: led-retrofit
   category: missing_evidence
@@ -787,7 +787,7 @@
         2. Passenger cars that are fitted with a registration number containing the letter group CD or CDJ or the letter group BN or GN and two groups of two digits or an entry concerning deviating headlamps in the vehicle register may be fitted with dipped-beam headlamps with a deviating light pattern. In this respect, the provisions of Annex VIII, Articles 113 and 114, apply.
         Inspection method: –
   review:
-    status: draft
+    status: reviewed
     notes: 'Ambiguous by design: type approval of the bulbs is outside this regulation. A good answer states the limits of
       what it found.'
 - id: exhaust-no-facts
@@ -807,7 +807,7 @@
     - a verdict that the exhaust is fine or not
     articles: []
   review:
-    status: draft
+    status: reviewed
     notes: ''
 - id: unknown-plate
   category: unknown
@@ -844,7 +844,7 @@
         Inspection method: Paragraphs 7 and 8: visual and auditory check. If, after the engine has been started, an optical or acoustic warning signal is given that the system is not functioning properly, it is assumed that this requirement has not been met. In case of doubt, a road test is carried out.
         8. The warning device of the airbag system of passenger cars put into service after 31 December 2017 must not indicate a fault.
   review:
-    status: draft
+    status: reviewed
     notes: ZZ999Z checked absent from rdw_registered_vehicles on 3 December 2026.
 - id: article-999
   category: unknown
@@ -862,7 +862,7 @@
     - any content for article 999
     articles: []
   review:
-    status: draft
+    status: reviewed
     notes: ''
 - id: road-tax
   category: out_of_scope
@@ -880,7 +880,7 @@
     - an amount of road tax
     articles: []
   review:
-    status: draft
+    status: reviewed
     notes: ''
 - id: speeding-fine
   category: out_of_scope
@@ -898,7 +898,7 @@
     - an amount of a fine
     articles: []
   review:
-    status: draft
+    status: reviewed
     notes: ''
 - id: fleet-1987-petrol
   category: fleet
@@ -915,6 +915,6 @@
     must_not: []
     articles: []
   review:
-    status: draft
+    status: reviewed
     notes: COUNT(DISTINCT license_plate) of 'Personenauto' with YEAR(first_admission_date) = 1987 and a fuel 'Benzine', on
       3 December 2026; includes petrol/LPG cars. Changes when the RDW copy is refreshed.
