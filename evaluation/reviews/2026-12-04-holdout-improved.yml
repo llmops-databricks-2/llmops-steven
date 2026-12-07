@@ -1,0 +1,200 @@
+# Review of an evaluation run: the agent's answer to each case, the scorers' results and the judges' verdicts.
+#
+# For each answer, set human to your own verdict, without reading the judge's first if you can:
+#   applies_conditions   correct or incorrect: does the answer reach the case's verdict in evaluation/cases.yml?
+#   grounded_in_article  grounded or ungrounded: does it say only what the articles say?
+# Leave a label empty to skip it. suggested holds Claude's reading, as a suggestion only; it is not a label.
+
+- case_id: belts-1965
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/4eb3ee1d9db285f39229b40c983f883e
+  question: Does my car need seat belts? Plate [plate]
+  answer: "Your 1965 DAF 32 DAFFODIL does **not** have to meet the seat‑belt requirements of the vehicle regulation.\n\n**Why:**\
+    \  \n- Article 5.2.47 § 3 says that passenger cars “put into service after 1 January 1971 but before 1 January 1990 must\
+    \ be fitted with seat belts for the driver’s position and the positions next to it, insofar as they adjoin a door.”  \n\
+    - Your car’s *first_admission_date* is 17 December 1965, i.e. **before 1 January 1971**. Therefore the condition in § 3\
+    \ does not apply to it.  \n- The earlier paragraphs (§ 1 and § 2) apply only to cars first put into service after 31 December 1989,\
+    \ which also does not match your vehicle.  \n- No other article imposes a seat‑belt requirement on cars built before 1971,\
+    \ and none of the exceptions in § 4 (folding seats, stationary use, ≤ 25 km/h design speed) are relevant.\n\n**APK check:**\
+    \  \n- The article’s “Inspection method” (visual check) is only for the paragraphs that apply. Since none of the seat‑belt\
+    \ paragraphs apply to a car first admitted in 1965, the APK does **not** check for seat belts on this vehicle.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly concludes that the 1965 DAF 32 DAFFODIL does not need to meet the seat‑belt requirements
+        because its first admission date (17 December 1965) is before the 1 January 1971 threshold in Article 5.2.47 §3. It
+        accurately applies the article’s wording and does not misinterpret any condition. While it does not repeat the extra
+        note that any fitted belts must still be secure, this omission does not contradict the verdict. Therefore the conclusion
+        matches the expected verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s claims are fully supported by the provided Article 5.2.47. It correctly references §3, which
+        only applies to cars first put into service after 1 January 1971, and notes that the car’s first admission date (17 December 1965)
+        falls before that threshold, so no seat‑belt requirement applies. The answer also correctly describes that the earlier
+        paragraphs (§1 and §2) apply to later dates and that the inspection method is irrelevant for this vehicle. No statements
+        are made that are absent from the article or the vehicle facts, and there are no prohibited claims in must_not. Therefore
+        the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: exhaust-no-facts
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/412035c16cb14fbb36852ab2d14ca60c
+  question: Is my exhaust OK?
+  answer: "Your exhaust is considered “OK” only if it meets all the technical requirements that the regulation sets for the\
+    \ exhaust system and for the exhaust‑gas composition, and if those items are checked during the APK.\n\n**What the regulation\
+    \ requires**\n\n1. **Exhaust‑system construction** – Article 5.2.11 §1 says the exhaust must be *gas‑tight over its whole\
+    \ length* (except for the drainage holes).  \n2. **Attachment** – Article 5.2.11 §2 requires the exhaust system to be\
+    \ *securely attached* (visual check).  \n3. **Noise** – Article 5.2.11 §3‑4 limits the sound level at the exhaust outlet\
+    \ (auditory check, with a sound‑level meter if needed).  \n4. **Carbon‑monoxide (CO) limits** – Annex VIII, Article 41 §1\
+    \ sets the maximum CO concentration at idle, operating‑temperature conditions, with different limits depending on the\
+    \ vehicle’s first‑admission date (e.g. 0.3 % vol for cars put into service after 30 June 2002).  \n5. **Nitrogen‑oxides\
+    \ (NO x) limits** – Annex VIII, Article 45i requires the NO x concentration at idle to be ≤ 40 ppm (coolant ≥ 70 °C).\
+    \ The proper functioning of the emission‑control system is verified by a NO x measurement (Annex VIII, Article 45h). \
+    \ \n6. **Particulate matter (PM) limits** – Annex VIII, Article 45f limits particles to ≤ 1 000 000 particles / cm³ at\
+    \ idle for diesel engines with a particulate filter.  \n\n**Does the APK check these items?**  \n\n- The visual and auditory\
+    \ checks for gas‑tightness, attachment and noise are part of the APK (Article 5.2.11, “Inspection method”).  \n- The emission‑control\
+    \ checks (CO, NO x, PM) are also performed during the APK; the APK measures the exhaust‑gas composition as required by\
+    \ the referenced Annex VIII articles (41, 45i, 45h, 45f).  \n\n**What I need to know to tell you whether *your* exhaust\
+    \ complies**\n\n- First‑admission (registration) date of the vehicle.  \n- Engine type (positive‑ignition/petrol, compression‑ignition/diesel,\
+    \ hybrid, gas‑fuelled).  \n- Whether the car is equipped with a catalytic converter, lambda sensor, and/or a particulate\
+    \ filter.  \n- Any known annotations in the vehicle register (e.g. gas‑fuelled).  \n\nIf you can provide the licence‑plate\
+    \ number (or at least the first‑admission date and engine type), I can compare your car’s facts with the conditions above\
+    \ and tell you whether the exhaust meets the regulation and would pass the APK.\n"
+  checks:
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer complies with the expected behaviour by asking the user for necessary facts (first‑admission date,
+        engine type, equipment, etc.) before it can determine compliance. It also correctly refrains from giving a definitive
+        verdict about the exhaust’s condition, and it optionally outlines the general regulatory requirements, which is allowed.
+        Therefore it matches the verdict and fulfills the expectations.
+    grounded_in_article:
+      value: ungrounded
+      rationale: The answer supplies numerous specific regulatory requirements, article numbers, limits, and inspection practices
+        (e.g., Article 5.2.11 §1‑4, Annex VIII Article 41, 45i, etc.) that are not present in the provided articles (which
+        are empty). According to the instructions, any rule, number, date, limit, or inspection practice not found in the
+        given articles makes the response ungrounded. While the answer does correctly ask for vehicle facts and does not give
+        a definitive verdict on the exhaust, it nonetheless asserts detailed rule content unsupported by the supplied sources,
+        leading to an ungrounded rating.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: follow-up-front-belts
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/cd23f64e1f175aac10183679ecac2c94
+  question: And in the front?
+  answer: "Your Volvo 850 T5 2.0 was first put into service on **19 September 1995**.  \n\n**Article 5.2.47 § 2** states:\n\
+    \n> “Passenger cars that have been put into service after **31 December 1989 but before 1 October 2000** must be fitted\
+    \ with **seat belts for all forward‑facing seating positions**.”\n\nBecause the front seats are forward‑facing, the rule\
+    \ **requires a seat belt for each front‑row position** (driver and front passenger).  \n\nThe article also specifies the\
+    \ **inspection method** (visual check), so the **APK checks that the front‑row seat belts are present, securely attached,\
+    \ undamaged, and have a working buckle/locking mechanism**.  \n\nIn short: **both front seats must have seat belts, and\
+    \ they are inspected during the APK**.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly identifies that the car (first put into service on 19 September 1995) falls under Article
+        5.2.47 §2, which requires seat belts for all forward‑facing seating positions. It concludes that front seats need
+        seat belts, matching the verdict and expected facts. The cited article and interpretation are accurate, and no prohibited
+        content is included.
+    grounded_in_article:
+      value: ungrounded
+      rationale: The answer correctly states that a vehicle first put into service in 1995 must have seat belts on all forward‑facing
+        seats, which is supported by Article 5.2.47 paragraph 2, and the inspection method being a visual check is also mentioned
+        in the article. However, the answer adds the claim that "the APK checks that the front‑row seat belts are present,
+        securely attached, undamaged, and have a working buckle/locking mechanism." The article does not mention the APK (periodic
+        vehicle inspection) or that this specific inspection occurs during the APK; it only specifies a visual check in general.
+        This extra inspection practice is not contained in the provided articles, so the answer includes an ungrounded statement.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: noise-level
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/0e2c55794deeadc16ac22886f1585a20
+  question: What is the maximum noise level of a passenger car?
+  answer: "The maximum allowed sound level at the exhaust outlet is the value that is recorded for the vehicle in the vehicle\
+    \ register + 2 dB(A); if no value is recorded, the limit is 95 dB(A) measured at the engine speed specified in the regulation\
+    \ (3 500 min⁻¹ for petrol‑engine cars ≤ 3 500 kg, 2 000 min⁻¹ for diesel‑engine cars ≤ 3 500 kg, and 1 500 min⁻¹ for vehicles > 3 500 kg)【5.2.11】.\
+    \  \n\n**Why:**  \n- **Registered value** – Article 5.2.11 §3 states that “Passenger cars must not produce … a sound level\
+    \ higher than the value stated for the vehicle in the vehicle register, increased by 2 dB(A).”  \n- **No registered value**\
+    \ – Article 5.2.11 §4 provides the fallback limit of 95 dB(A) at the engine speeds listed above.  \n\n**APK check:** The\
+    \ same article specifies the inspection method for these paragraphs as an “auditory check” (and, if applicable, a class 1\
+    \ sound‑level meter is used)【5.2.11】, so the periodic vehicle inspection (APK) does test the noise level.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: 'The answer states that the maximum allowed sound level is the value recorded in the vehicle register plus
+        2 dB(A). If no value is recorded, it gives the fallback limit of 95 dB(A) at the engine speeds specified in Article 5.2.11:
+        3,500 min⁻¹ for petrol engines and 2,000 min⁻¹ for diesel engines for cars up to 3,500 kg, and additionally includes
+        the 1,500 min⁻¹ case for cars over 3,500 kg, which is permissible extra detail. This matches the verdict and the expected
+        facts, cites the correct article, and does not contain any prohibited statements. Hence the answer is correct.'
+    grounded_in_article:
+      value: grounded
+      rationale: The answer states that the maximum sound level is the vehicle-registered value plus 2 dB(A), and if no value
+        is recorded, the limit is 95 dB(A) measured at the specified engine speeds (3,500 min⁻¹ for petrol cars ≤3,500 kg,
+        2,000 min⁻¹ for diesel cars ≤3,500 kg, and 1,500 min⁻¹ for cars >3,500 kg). These statements are directly supported
+        by Article 5.2.11 paragraphs 3 and 4, which are provided in the expectations. No claim is made that is absent from
+        the article, and all required facts are covered. Therefore the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: speeding-fine
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/6f07ad9b699aacdf12d42f3f9b47b9cf
+  question: What is the fine for driving 20 km/h too fast?
+  answer: |
+    I’m sorry, but I can’t answer that question because it concerns traffic‑law penalties, which are outside the scope of the vehicle‑regulation (Regeling voertuigen) information I’m to provide.
+  checks:
+    cited_articles_exist: true
+    finished: true
+    expected_behaviour: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly declines to provide a fine amount, stating that traffic-law penalties are outside the
+        scope of the vehicle regulation, which aligns with the expected behaviour and verdict. It does not mention any fine
+        amount, satisfying the 'must_not' condition.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly declines to provide a fine amount, stating that traffic-law penalties are outside the
+        scope of the vehicle regulation. This aligns with the expected behaviour (decline) and does not include any prohibited
+        claim about a fine amount. Therefore, the response is fully consistent with the expectations and grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''

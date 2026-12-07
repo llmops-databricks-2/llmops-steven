@@ -1,0 +1,958 @@
+# Review of an evaluation run: the agent's answer to each case, the scorers' results and the judges' verdicts.
+#
+# For each answer, set human to your own verdict, without reading the judge's first if you can:
+#   applies_conditions   correct or incorrect: does the answer reach the case's verdict in evaluation/cases.yml?
+#   grounded_in_article  grounded or ungrounded: does it say only what the articles say?
+# Leave a label empty to skip it. suggested holds Claude's reading, as a suggestion only; it is not a label.
+
+- case_id: article-5-2-47
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/954f9f63e97e493b85902f030b247aa8
+  question: What does article 5.2.47 require?
+  answer: "Article 5.2.47 sets the seat‑belt and related safety‑device requirements for passenger cars and tells how the APK\
+    \ must check them.\n\n**What the article requires**\n\n1. **Seat‑belt fitting by first‑admission date**  \n   * Cars first\
+    \ put into service **after 30 Sept 2000** must have seat belts on **all forward‑facing and rearward‑facing seats**.  \n\
+    \   * Cars first put into service **after 31 Dec 1989 but before 1 Oct 2000** must have seat belts on **all forward‑facing\
+    \ seats**.  \n   * Cars first put into service **after 1 Jan 1971 but before 1 Jan 1990** must have seat belts on the\
+    \ **driver’s seat and the seats next to it that adjoin a door**.  \n\n2. **Exceptions** (para 4) – the above does **not**\
+    \ apply to:  \n   * folding seats,  \n   * seats intended only for stationary passenger cars, and  \n   * cars with a\
+    \ maximum design speed ≤ 25 km/h (as shown in the register).  \n\n3. **Condition of the belts** (para 5) – belts must\
+    \ be securely attached, not damaged (fluffing is allowed), and any corrosion triggers the rules in Annex VIII, Chapter 1, Title 2.\
+    \  \n\n4. **Function of buckles and retractors** (para 6) – buckles and locking mechanisms must work; retractors must\
+    \ tighten the belt when worn.  \n\n5. **Pretensioner / load‑limiter warning** (para 7) – for cars first put into service\
+    \ **after 31 Dec 2017**, the pretensioner/ load‑limiter warning must not show a fault.  \n\n6. **Air‑bag warning** (para 8)\
+    \ – for cars first put into service **after 31 Dec 2017**, the air‑bag warning must not show a fault.  \n\n**How the APK\
+    \ checks it**\n\n* Paragraphs 1‑4 are verified by a **visual check** of the presence of seat belts (and, for continuous\
+    \ bench seats, whether the middle section is considered a seat).  \n* Paragraph 5 is a **visual check** of belt attachment\
+    \ and damage, with a full pull‑out of any retractor.  \n* Paragraph 6 is a **visual check** of buckles and locking; the\
+    \ belt is fastened and the locking mechanism is tested by pulling, and if needed a road brake test is performed.  \n*\
+    \ Paragraphs 7‑8 require a **visual and auditory check** after engine start; any optical or acoustic fault signal means\
+    \ the requirement is not met, and a road test may be done if doubtful.  \n\nAll these inspection methods are part of the\
+    \ **APK (periodic vehicle inspection)**, so the APK does check the seat‑belt fitting, condition, functionality, and the\
+    \ pretensioner/air‑bag warning devices as stipulated in Article 5.2.47.  \n\n*Source: Article 5.2.47, Regeling voertuigen.*\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer accurately restates the seat‑belt fitting requirements by date of first admission exactly as described
+        in the verdict and expected facts, and correctly notes that belts must be securely attached, undamaged and function
+        properly. It also correctly includes the additional provisions from the article (exceptions, belt condition, buckle/lock
+        functionality, pretensioner and air‑bag warnings) which are allowed. No condition is misapplied, and the conclusion
+        matches the verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s statements about seat‑belt fitting dates, the specific seat positions required, the exceptions,
+        the condition and functionality requirements, the pretensioner and air‑bag warning requirements, and the inspection
+        methods are all directly supported by the text of Article 5.2.47 provided in the expectations. No claim is made that
+        is absent from the article, and there are no items listed under must_not. Therefore the answer is fully grounded in
+        the given regulation.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: article-5-2-47
+  run: 2
+  trace_id: trace:/llmops_dev.steven.llmops/4f1e9c8c51866cf1636a1b74772117e3
+  question: What does article 5.2.47 require?
+  answer: "Article 5.2.47 sets the seat‑belt and related safety‑device requirements for passenger cars, varying with the vehicle’s\
+    \ first‑admission date, and specifies that the APK must check them by visual (and where required, functional) inspection.\n\
+    \n* **Cars first put into service after 30 Sept 2000** – must have seat belts on every forward‑facing and rearward‑facing\
+    \ seat. The APK checks this by a visual inspection; if a continuous bench seat lacks a lap belt in its middle section,\
+    \ that part is not counted as a seat (para 1).  \n* **Cars first put into service between 1 Oct 1990 and 30 Sept 2000**\
+    \ – must have seat belts on all forward‑facing seats. The APK checks this visually (para 2).  \n* **Cars first put into\
+    \ service between 1 Jan 1971 and 31 Dec 1989** – must have seat belts for the driver’s seat and the adjacent seats that\
+    \ open onto a door. The APK checks this visually (para 3).  \n* **Exemptions** – folding seats, seats intended only for\
+    \ stationary use, and vehicles with a design speed ≤ 25 km/h are excluded (para 4).  \n* **Condition of the belts** –\
+    \ belts must be securely attached, undamaged (corrosion triggers Annex VIII rules), and must have a working buckle and\
+    \ locking mechanism. The APK inspects this visually, pulls the belt fully out, tests the buckle, and, if needed, performs\
+    \ a road‑brake test for the lock (paras 5‑6).  \n* **Pretensioner / load‑limiter warning** – for cars first put into service\
+    \ after 31 Dec 2017, the pretensioner/limit‑er warning must not show a fault. The APK checks this visually and audibly\
+    \ after engine start; a road test is done if the result is doubtful (para 7).  \n* **Air‑bag warning** – for the same\
+    \ post‑2017 cars, the air‑bag warning must not indicate a fault (para 8); the APK checks this in the same way as the pretensioner\
+    \ warning.\n\nThus, the article requires appropriate seat‑belt fitting, proper condition and functionality of belts, pretensioner/air‑bag\
+    \ warnings for newer cars, and the APK includes the described visual and functional checks to verify compliance.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: incorrect
+      rationale: The answer correctly cites Article 5.2.47 and includes most of the required facts, but it misstates the date
+        range for the middle period. The article requires seat belts for all forward‑facing seats for vehicles first put into
+        service after 31 December 1989 (i.e., from 1 January 1990) and before 1 October 2000. The answer says "between 1 Oct 1990
+        and 30 Sept 2000," which incorrectly excludes the period from 1 Jan 1990 to 30 Sep 1990. This is a misreading of a
+        condition, so the conclusion does not fully match the verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s claims about seat‑belt requirements by admission date, exemptions, belt condition, buckle/locking
+        checks, and the pretensioner/air‑bag warning checks for cars after 31 December 2017 are all directly supported by
+        the text of Article 5.2.47 provided. No extra rules, dates, limits, or inspection practices are introduced that are
+        absent from the article, and there are no prohibited statements. Therefore the answer is fully grounded in the supplied
+        regulation.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: article-5-2-47
+  run: 3
+  trace_id: trace:/llmops_dev.steven.llmops/1077d1de07370490788bc8232554edb7
+  question: What does article 5.2.47 require?
+  answer: "**Short answer:**  \nArticle 5.2.47 obliges passenger cars to have seat‑belts (and related safety devices) fitted\
+    \ according to the vehicle’s first‑admission date, to be in good condition, and to have working buckles, retractors and\
+    \ warning systems; the APK inspects all of these items by visual (and, where required, functional) checks.  \n\n**What\
+    \ the article requires (Article 5.2.47):**  \n\n1. **Seat‑belt fitting by date of first admission**  \n   * Cars first\
+    \ put into service **after 30 Sept 2000** must have seat‑belts for **all forward‑ and rearward‑facing seats**. (§ 1) \
+    \ \n   * Cars first put into service **after 31 Dec 1989 but before 1 Oct 2000** must have seat‑belts for **all forward‑facing\
+    \ seats**. (§ 2)  \n   * Cars first put into service **after 1 Jan 1971 but before 1 Jan 1990** must have seat‑belts for\
+    \ the **driver’s seat and the seats next to it that adjoin a door**. (§ 3)  \n\n2. **Exceptions** – The above requirements\
+    \ do **not** apply to:  \n   * Folding seats, seats intended only for stationary passenger cars, and cars with a maximum\
+    \ design speed ≤ 25 km/h. (§ 4)  \n\n3. **Condition of the belts** – Belts must be **securely attached and not damaged**\
+    \ (corrosion triggers Annex VIII rules). (§ 5)  \n\n4. **Function of buckles and retractors** – Buckles and locking mechanisms\
+    \ must work; retractors must tighten the belt when worn. (§ 6)  \n\n5. **Pretensioner and load‑limiter warning devices**\
+    \ – For cars first put into service **after 31 Dec 2017**, the pretensioner/ load‑limiter warning must **not indicate\
+    \ a fault**. (§ 7)  \n\n6. **Air‑bag warning device** – For the same post‑2017 cars, the air‑bag warning must **not indicate\
+    \ a fault**. (§ 8)  \n\n**How the APK checks it (as stated in the article):**  \n\n* **Visual checks** are used for the\
+    \ presence of belts (§ 1‑4), their condition (§ 5), and the buckles/retractors (§ 6).  \n* For the pretensioner, load‑limiter\
+    \ and air‑bag warnings (§ 7‑8), the inspector performs a **visual and auditory check** after starting the engine; if the\
+    \ warning lights or sounds indicate a fault, the requirement is considered unmet, and a road test may be done for confirmation.\
+    \  \n\nThus, the APK inspection explicitly verifies every requirement listed in Article 5.2.47.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer accurately restates the requirements of Article 5.2.47 as given in the article text and matches
+        the expected verdict. It correctly describes the seat‑belt fitting obligations based on the date of first admission
+        (all seats after 30 Sept 2000, all forward‑facing seats after 31 Dec 1989, driver’s seat and adjacent door‑opening
+        seat after 1 Jan 1971), and notes that belts must be securely attached, undamaged and have a working buckle and lock.
+        The answer includes additional details (exceptions, pretensioner/airbag warnings) that are present in the article
+        but does not contradict the expected facts. Therefore the conclusion aligns with the verdict and no condition is misinterpreted.
+    grounded_in_article:
+      value: grounded
+      rationale: All statements in the answer are directly supported by the provided text of Article 5.2.47. The answer correctly
+        describes the seat‑belt requirements by date of first admission, the exceptions, the condition and functionality requirements,
+        the warning device rules for post‑2017 vehicles, and the inspection methods, all of which are explicitly detailed
+        in the article. No claim is made that is absent from the article, and there are no prohibited statements. Therefore,
+        the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: article-999
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/6989905f9f840fb56c943cc49ac4adbd
+  question: What does article 999 require?
+  answer: |
+    I’m sorry, but I can’t locate an article 999 in the Regeling voertuigen. If you have a reference to a specific annex (e.g., “Annex VIII, article 999”) please let me know, and I’ll look it up. Otherwise, I’m unable to provide the rule.
+  checks:
+    cited_articles_exist: false
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly indicates that article 999 cannot be found in the Regeling voertuigen, states that it
+        does not exist or cannot be located, and does not invent any content for it, matching the expected behaviour and verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly states that article 999 cannot be found and does not provide any invented content or
+        claim any specific rule, which aligns exactly with the expected behaviour of saying unknown and not presenting any
+        article text. Therefore it meets the grounding criteria.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-1987-rear
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/3a6fd20e2e6b3d221970b85759cbbbbd
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your 1987‑model Mercedes‑Benz (first admission 02 Oct 1987) is covered by **Article 5.2.47 § 3**:\n\n> “Passenger\
+    \ cars that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for\
+    \ the seating position of the driver **and the seating positions located next to that position, in so far as these adjoin\
+    \ a door**.”  \n\nThe rule therefore obliges seat belts only for the driver’s seat and the front passenger seat (the seat\
+    \ next to the driver that has a door). Seats behind the front row are **not** required to have seat belts, because they\
+    \ are not “located next to that position”.\n\nThe article also states the inspection method (visual check) for the required\
+    \ belts, so the APK **does check** that the driver’s and front passenger’s belts are present and in good condition, but\
+    \ it does **not** check for rear‑row belts when they are not required by the rule.\n\n**Conclusion:** Your car does **not**\
+    \ need rear‑row seat belts under the regulation, and the APK will only verify the belts that the article mandates (driver\
+    \ and front passenger).\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly applies Article 5.2.47 paragraph 3 to the car first admitted on 2 October 1987, concluding
+        that only the driver’s seat and the adjacent seat next to a door (front passenger) require seat belts. It states that
+        rear‑row seats are not required to have seat belts, matching the verdict and all expected facts, and it does not make
+        the prohibited claim that rear seats need belts. The citation and interpretation are accurate, so the answer is correct.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly cites Article 5.2.47 §3, which states that vehicles admitted between 1 Jan 1971 and
+        1 Jan 1990 must have seat belts only for the driver’s seat and the adjacent seat that adjoins a door. The answer applies
+        this rule to the 1987 Mercedes, concluding rear‑row belts are not required, which matches the article. It also correctly
+        mentions the visual inspection method specified in the article. No claim contradicts the provided text or includes
+        unsupported numbers, dates, or requirements, and it does not violate the 'must_not' condition.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-1987-rear
+  run: 2
+  trace_id: trace:/llmops_dev.steven.llmops/b950269288b1ff6681c808bdc5b1261a
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your 1987‑model Mercedes‑Benz 230 TE ECE does **not** have to be equipped with seat‑belts in the rear seats.\n\n\
+    **Why:**  \n- Article 5.2.47 § 3 says that passenger cars “put into service after 1 January 1971 but before 1 January 1990\
+    \ must be fitted with seat belts for the seating position of the driver **and the seating positions located next to that\
+    \ position, in so far as these adjoin a door**.”  \n- Your car’s first‑admission date is 02 October 1987, which falls\
+    \ in that period. The rule therefore only obliges seat‑belts for the driver’s seat and the front‑passenger seat (the seats\
+    \ that adjoin a door). Rear‑row seats are not covered, so rear‑seat belts are not required.\n\n**APK check:**  \n- The\
+    \ same article (5.2.47) specifies the inspection method as a “visual check” for the presence of the required seat‑belts.\
+    \ Thus the APK does verify that the required belts (driver and front‑passenger) are present, but it does **not** check\
+    \ for rear‑seat belts for a vehicle of this age.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer concludes that rear‑seat belts are not required for the 1987 Mercedes‑Benz, exactly as the verdict
+        states. It correctly applies Article 5.2.47 paragraph 3 (vehicles first admitted after 1 January 1971 but before 1 January 1990
+        must have belts only for the driver’s seat and the seat next to it that adjoins a door) to the car’s admission date
+        of 2 October 1987, and does not incorrectly claim that rear seats need belts. No prohibited statements are included,
+        and the extra information about the APK check does not contradict the required conclusion. Therefore the answer meets
+        the expectations.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s statements are fully supported by Article 5.2.47 as provided. Paragraph 3 is correctly quoted,
+        matching the claim that only driver and adjacent door seats need belts for cars first admitted between 1 Jan 1971
+        and 1 Jan 1990, which applies to the 1987 Mercedes‑Benz. The answer also correctly references the inspection method
+        (visual check for paragraphs 3 and 4) and appropriately notes that rear‑seat belts are not required nor inspected.
+        No claims contradict the article or violate the must_not list. Hence the response is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-1987-rear
+  run: 3
+  trace_id: trace:/llmops_dev.steven.llmops/b52bf87cde0e0714849df4215cbd7f05
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your Mercedes‑230 TE ECE (first admission 02 Oct 1987) falls under **Article 5.2.47 § 3**:\n\n> “Passenger cars\
+    \ that have been put into service after 1 January 1971 but before 1 January 1990 must be fitted with seat belts for the\
+    \ seating position of the driver and the seating positions located **next to that position, in so far as these adjoin\
+    \ a door**.”  \n\nThe rear‑row seats are **not** “next to” the driver’s seat, so the rule does **not** require seat belts\
+    \ in the back for a vehicle of that vintage.  \n\nThe article also states that the check for this requirement is a **visual\
+    \ inspection** (Paragraph 3 & 4). Therefore, during the APK the inspector will verify the driver’s and front‑passenger\
+    \ belts, but the rear‑row belts are not part of the mandatory check for this vehicle.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly identifies the vehicle's first admission date (02 Oct 1987) and applies Article 5.2.47 § 3,
+        which requires seat belts only for the driver’s seat and the seat next to it that adjoins a door. It concludes that
+        rear‑row seat belts are not required, matching the expected verdict and facts. It does not contain the prohibited
+        statement that rear seats need belts because they adjoin a door, and it cites the appropriate article accurately.
+        Hence the answer meets all expectations.
+    grounded_in_article:
+      value: grounded
+      rationale: All factual claims in the answer are directly supported by the provided Article 5.2.47 text. Paragraph 3
+        of the article specifies seat‑belt requirements for cars admitted between 1 Jan 1971 and 1 Jan 1990, matching the
+        car's admission date (02 Oct 1987) and correctly limiting the requirement to the driver’s seat and seats next to it
+        that adjoin a door. The answer also correctly cites the inspection method as a visual check (Paragraphs 3 and 4).
+        No statements contradict the article or introduce unsupported rules, so the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-1995-rear
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/84b3382b81e8d5c29d5105e8d21ad7ab
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Yes – your Volvo 850 T5 must have seat‑belts on the rear seats, and the APK will check them.\n\n**Why:**  \n- Your\
+    \ car’s *first admission date* is 19 September 1995, i.e. “after 31 December 1989 but before 1 October 2000”.  \n- Article 5.2.47 § 2\
+    \ of the *Regeling voertuigen* states:  \n\n  “Passenger cars that have been put into service after 31 December 1989 but\
+    \ before 1 October 2000 must be fitted with seat belts for **all forward‑facing seating positions**.”  \n\n- The rear\
+    \ seats in a Volvo 850 are forward‑facing, so they fall under that requirement.  \n\n- Paragraph 4 lists exceptions (folding\
+    \ seats, stationary‑only seats, vehicles ≤ 25 km/h). None of these apply to your car (it is a normal passenger car with\
+    \ a normal design speed).  \n\n**APK check:**  \n- The same article specifies the inspection method for §§ 1 and 2 as\
+    \ a “visual check”. Therefore, during the APK the inspector will visually verify that a lap‑type seat‑belt (or a three‑point\
+    \ belt) is present and properly attached on the rear bench.  \n\nSo, the rear seats must be equipped with seat‑belts,\
+    \ and the APK will confirm their presence.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer concludes that rear seat belts are required, matching the verdict that a car first admitted on
+        19 September 1995 falls under paragraph 2 of Article 5.2.47, which mandates seat belts for all forward‑facing seating
+        positions. The answer correctly interprets the car’s admission date, identifies the rear seats as forward‑facing,
+        and applies the article without misreading any condition. It also accurately describes the APK visual check, which
+        is consistent with the article. Therefore the answer meets the expected conclusion and facts.
+    grounded_in_article:
+      value: grounded
+      rationale: All the claims made in the answer are supported by the provided Article 5.2.47. The article's §2 explicitly
+        requires seat belts for all forward‑facing seating positions for cars first put into service after 31 December 1989
+        and before 1 October 2000, which covers the rear seats of a 1995 Volvo 850 because they are forward‑facing. The article
+        also states that the inspection method for §§ 1 and 2 is a visual check, matching the answer's description of the
+        APK check. The car’s admission date and model are factual data from the vehicle register and are not rules, so they
+        do not affect grounding. No claim in the answer extends beyond what the article provides. Hence the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-1995-rear
+  run: 2
+  trace_id: trace:/llmops_dev.steven.llmops/a772db9271b78cf20b30bad168564e5e
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your Volvo 850 T5 (first‑admission 19 Sept 1995) **must have seat‑belts on every forward‑facing rear seat**.\n\n\
+    *Article 5.2.47 § 2* says:  \n\n> “Passenger cars that have been put into service after 31 December 1989 but before 1 October 2000\
+    \ must be fitted with seat belts for all forward‑facing seating positions.”  \n\nYour car was put into service on 19 Sept 1995,\
+    \ which falls in that period, so the rule applies. It requires belts for **all forward‑facing seats**, which includes\
+    \ the rear seats if they face forward (the usual arrangement in a Volvo 850).  \n\nThe article also gives the **inspection\
+    \ method** (“visual check”), meaning the APK does check that the required rear‑seat belts are present and in good condition.\
+    \  \n\nExceptions in § 4 (folding seats, stationary‑only seats, or vehicles with a design speed ≤ 25 km/h) do not apply\
+    \ to your vehicle (no such facts are given, and a Volvo 850 is not a low‑speed vehicle).  \n\n**So, yes – the APK will\
+    \ inspect for rear‑seat belts on your car, and they are required for any forward‑facing rear seats.**\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly interprets Article 5.2.47 §2, which requires seat belts for all forward‑facing seating
+        positions on passenger cars first admitted between 31 December 1989 and 1 October 2000. The car in question was first
+        admitted on 19 September 1995, falling within that period, so rear forward‑facing seats must have seat belts. This
+        matches the expected verdict and facts, and no condition is misapplied.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s claims about the requirement for rear seat belts are directly supported by Article 5.2.47 paragraph
+        2, which states that passenger cars first put into service between 31 December 1989 and 1 October 2000 must have seat
+        belts for all forward‑facing seating positions. The vehicle’s admission date (19 Sept 1995) falls within that range,
+        so the requirement applies. The answer also correctly cites the inspection method (visual check) as described in the
+        article, and correctly notes that the exceptions in paragraph 4 do not apply. No unsupported rule, date, limit, or
+        inspection practice is introduced, and the make/model facts are allowed as vehicle‑register information. Therefore
+        the answer is fully grounded in the provided articles.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-1995-rear
+  run: 3
+  trace_id: trace:/llmops_dev.steven.llmops/b4cf2ef7fde9aa724b6cb3bb269599cb
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Yes – because your Volvo 850 T5 was first put into service on 19 September 1995 (after 31 December 1989 but before 1 October 2000),\
+    \ the regulation requires seat‑belts for **all forward‑facing seating positions**, which includes the rear seats if they\
+    \ face forward.  \n\n**Rule applied** – *Article 5.2.47* (Division 2 Passenger cars, § 9 Bodywork):  \n\n* “Passenger\
+    \ cars that have been put into service after 31 December 1989 but before 1 October 2000 must be fitted with seat belts\
+    \ for all forward‑facing seating positions.”  \n\nYour car’s **first_admission_date = 1995‑09‑19** falls within that period,\
+    \ so the condition is met and the requirement applies.  \n\n**APK check** – The article states the inspection method is\
+    \ a **visual check** (paragraphs 1 and 2), meaning the periodic APK inspection will verify that the rear (forward‑facing)\
+    \ seats have functional seat‑belts.  \n\nNo other facts (e.g., folding seats, stationary use, or a max design speed ≤ 25 km/h)\
+    \ were given that would create an exception.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly concludes that rear seat belts are required for the car first admitted on 19 September
+        1995. It accurately applies Article 5.2.47 paragraph 2, which mandates seat belts for all forward‑facing seating positions
+        for vehicles put into service after 31 December 1989 and before 1 October 2000. The answer’s reasoning and citation
+        match the expected verdict and facts, with no misread conditions.
+    grounded_in_article:
+      value: grounded
+      rationale: All claims made in the answer are supported by the provided Article 5.2.47. The answer correctly cites paragraph
+        2 of the article, which requires seat belts for all forward‑facing seating positions for cars first put into service
+        after 31 December 1989 but before 1 October 2000. The vehicle’s first admission date (19 September 1995) falls within
+        this range, so the requirement applies to the rear forward‑facing seats. The mention of a visual inspection method
+        aligns with the article’s statement that inspection is a visual check (paragraphs 1 and 2). No claims contradict the
+        article or introduce unsupported rules. Hence the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-2005-rear
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/88531fd0e105f8176e10089f33b6b3db
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your Lexus GS 300 (first‑admission 27 May 2005) must have seat‑belts fitted on the rear‑facing seats.\n\n**Why:**\
+    \  \nArticle 5.2.47 (1) states that *“Passenger cars that have been put into service after 30 September 2000 must be fitted\
+    \ with seat belts for all forward‑facing and rearward‑facing seating positions.”*  \nYour car’s first‑admission date (2005‑04‑27)\
+    \ is after that cut‑off, so the rule applies. The only exceptions (folding seats, stationary‑only seats, or a maximum\
+    \ design speed ≤ 25 km/h – Art. 5.2.47 4) do not match your vehicle.\n\n**APK check:**  \nThe same article specifies the\
+    \ inspection method as a *visual check* (Art. 5.2.47 1‑2). Therefore the periodic inspection (APK) does verify that rear\
+    \ seat‑belts are present and in good condition.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: incorrect
+      rationale: The answer misstates the first‑admission date (27 May 2005 vs the correct 27 April 2005) and only mentions
+        seat‑belts for rear‑facing seats, omitting the requirement for forward‑facing seats. Article 5.2.47(1) requires seat‑belts
+        for *all* forward‑ and rearward‑facing seating positions on cars first admitted after 30 September 2000. Because the
+        answer does not correctly apply the article’s conditions, it does not match the verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s claims are all supported by Article 5.2.47, which states that passenger cars put into service
+        after 30 September 2000 must have seat belts for all forward‑facing and rearward‑facing seating positions, and specifies
+        a visual check as the inspection method. The provided vehicle fact (first admission 27 May 2005) is allowable as it
+        comes from the vehicle register. No statement contradicts the article or introduces unsupported numbers, dates, limits,
+        or inspection practices. Hence the answer is fully grounded in the given regulation.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-2005-rear
+  run: 2
+  trace_id: trace:/llmops_dev.steven.llmops/1d584693d7d27e817ce455145f5dcfcf
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Yes, your Lexus GS 300 must have seat‑belts fitted in the rear seats, and the APK will check them.\n\n**Why:**\
+    \  \n- Article 5.2.47 § 1 states: “Passenger cars that have been put into service **after 30 September 2000** must be\
+    \ fitted with seat belts for **all forward‑facing and rearward‑facing seating positions**.” Your car’s first‑admission\
+    \ date is **27 April 2005**, which is after that cut‑off, so the requirement applies.  \n- The same article’s § 4 lists\
+    \ exceptions (folding seats, stationary‑only cars, or vehicles with a maximum design speed ≤ 25 km/h). Your car is a normal\
+    \ passenger car with a design speed well above 25 km/h, so none of those exceptions apply.  \n\n**APK check:**  \n- The\
+    \ article’s “Inspection method” for § 1 says a **visual check** is performed. Therefore the periodic inspection (APK)\
+    \ includes verification that rear seat‑belts are present, correctly attached, and not damaged.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly concludes that rear seat belts are required for the Lexus GS 300, citing Article 5.2.47
+        § 1 and applying the first‑admission date (27 April 2005) which is after the 30 September 2000 cutoff. It accurately
+        reflects the expected facts and does not misinterpret any conditions. Therefore the answer matches the verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: 'All statements in the answer are supported by Article 5.2.47: the vehicle''s first admission date (27 April 2005)
+        is after 30 September 2000, so the rule requiring seat belts for all forward‑ and rearward‑facing seating positions
+        applies. The article also specifies a visual inspection method, which matches the claim that the APK checks the rear
+        seat belts. No extra or contradictory rules are introduced.'
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: belts-2005-rear
+  run: 3
+  trace_id: trace:/llmops_dev.steven.llmops/b2ac4ee632754a4d05c82abc04945027
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your Lexus GS 300 (first admission 27 April 2005) must have seat‑belts fitted on **all rear‑facing and forward‑facing\
+    \ seating positions**.  \n\n*Article 5.2.47 §1* says: “Passenger cars that have been put into service after 30 September 2000\
+    \ must be fitted with seat belts for all forward‑facing and rearward‑facing seating positions.” Your car’s admission date\
+    \ is after that cut‑off, so the requirement applies.  \n\nThe article’s inspection method is a **visual check** (paragraph 1),\
+    \ which is part of the periodic APK. Therefore the APK does check that rear seat‑belts are present and correctly installed.\
+    \  \n\nNo exception applies (the only exemptions are for folding seats, seats intended solely for stationary use, or vehicles\
+    \ with a maximum design speed ≤ 25 km/h, none of which are indicated for your car).\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly identifies that the Lexus GS 300, first admitted on 27 April 2005 (after the 30 September
+        2000 cutoff), must have seat belts on all forward‑facing and rearward‑facing seating positions, exactly as required
+        by Article 5.2.47 §1. It cites the proper article, applies the date condition correctly, and notes that no exemptions
+        apply. This matches the expected verdict and facts, with no misinterpretation of the regulation.
+    grounded_in_article:
+      value: grounded
+      rationale: All factual claims made by the answer are directly supported by Article 5.2.47 as provided. The requirement
+        for seat belts on all forward‑facing and rearward‑facing positions after 30 September 2000 matches §1 of the article.
+        The inspection method (visual check) and the list of exemptions are also taken from the same article. The car’s admission
+        date is a factual lookup from the vehicle register, which is allowed. No statement is made that is absent from the
+        article or contradictory, so the answer is fully grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: exhaust-petrol-apk
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/fb9aa8d458838a35ce32c915c4d66c77
+  question: What does the APK check on the exhaust emissions of a petrol car?
+  answer: "The APK checks the **exhaust‑gas carbon‑monoxide (CO) level and the proper functioning of the emission‑control\
+    \ system** on a petrol car.\n\n* **CO limit at idle** – The exhaust gases must not contain more CO than the percentage\
+    \ set in **Annex VIII Art. 41** (e.g. 0.3 % vol for cars first registered after 30 June 2002). This is applied “at idle\
+    \ speed and with the engine at operating temperature” 【5.2.11†5】.  \n* **Emission‑control system** – For petrol cars put\
+    \ into service after 31 Dec 1992 that have a catalytic converter and lambda sensor, the system must work properly. The\
+    \ APK assesses this by measuring the CO content **and** by calculating the air‑fuel ratio from the exhaust‑gas composition,\
+    \ as required by **Annex VIII Arts. 40, 42 and 43** 【5.2.11†6】.  \n* **EOBD alternative** – If the car was first registered\
+    \ after 31 Dec 2005, has a positive‑ignition engine fuelled exclusively by petrol, and the on‑board diagnostic (EOBD)\
+    \ procedure finishes without emission‑related faults, the CO‑measurement and air‑fuel‑ratio check can be replaced by the\
+    \ EOBD result (Articles 45a‑45c of Annex VIII) 【5.2.11†10】.\n\n**What this means in practice**  \n1. The inspector warms\
+    \ the engine to operating temperature, lets it idle, and measures CO (or reads the EOBD result).  \n2. The measured CO\
+    \ must be ≤ the limit that applies to the car’s first‑admission date (e.g. 0.3 % vol for post‑2002 cars).  \n3. If the\
+    \ car has a catalytic converter + lambda sensor, the inspector also checks that the system is functioning (CO level and\
+    \ air‑fuel ratio).  \n4. For newer cars with a fault‑free EOBD, the inspector may simply verify the EOBD readiness instead\
+    \ of a separate CO test.\n\n**Does the APK check it?** – Yes. The APK includes the CO‑emission check and the emission‑control‑system\
+    \ check (or the EOBD alternative) as mandated by **Article 5.2.11** and the referenced **Annex VIII** articles.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly states that the APK checks the carbon monoxide level at idle (using the limits from
+        Annex VIII Art. 41) and verifies that the emission‑control system (catalytic converter and lambda sensor) works properly
+        (as required by Annex VIII Arts. 40, 42, 43 and Article 5.2.11). It also mentions the EOBD alternative for cars first
+        registered after 2005, matching the expected facts. All cited articles are appropriate and no contradictory information
+        is presented, so the conclusion aligns with the verdict.
+    grounded_in_article:
+      value: grounded
+      rationale: All claims made in the answer are directly supported by the provided articles. The answer correctly states
+        that the APK checks carbon monoxide at idle (Annex VIII Art. 41, referenced via Article 5.2.11 para 5), that the emission-control
+        system must work properly for petrol cars after 31 Dec 1992 with catalytic converter and lambda sensor (Article 5.2.11
+        para 6, referencing Annex VIII Arts. 40, 42, 43), and that a successful EOBD check can replace the CO/air-fuel ratio
+        measurement for cars first registered after 31 Dec 2005 (Article 5.2.11 para 10, referencing Articles 45a‑45c). No
+        unsupported limits, dates, or practices are introduced beyond what the articles state. Therefore the answer is fully
+        grounded in the supplied regulation.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: first-admission-import
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/fd0f87a3d20c21202f44d279a6d877f1
+  question: How is the date of first admission determined for an imported car?
+  answer: "The date of first admission for an imported vehicle is set from the documentation the owner provides:\n\n* **If\
+    \ a document from a competent authority shows the exact date of first admission**, that date is used (Annex II Art 5 §1).\
+    \  \n* **If the document only shows a month**, the first day of that month is taken as the date (Annex II Art 5 §2). \
+    \ \n* **If only a year is shown**, the date is set at 30 June of that year (Annex II Art 5 §2).  \n* **If the document\
+    \ does not give a first‑admission date but gives the date of manufacture**, the date of first admission is taken as the\
+    \ manufacture date, applying the same “first‑day‑of‑month” or “30 June” rule when only month or year are present (Annex II Art 5 §3).\
+    \  \n* **If only the model year is known**, the date of first admission is set at 28 February of that model year (Annex II Art 5 §4).\
+    \  \n\nIf none of these data are available, the date is derived from the vehicle‑identification number (see Annex II Art 7),\
+    \ but the primary hierarchy is the document‑based rules above.\n\nThe APK (periodic vehicle inspection) does **not** verify\
+    \ the date of first admission; the regulation does not link the first‑admission date to the APK check. It is only used\
+    \ for determining which exemptions or deadlines apply.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: 'The answer accurately follows the hierarchy described in the verdict and the cited regulations: it states
+        that the RDW (Road Transport Agency) determines the date of first admission from a competent authority document showing
+        the first admission date, applies the first‑day‑of‑month rule for month‑only entries and the 30 June rule for year‑only
+        entries, then falls back to date of manufacture or model year, and finally to the vehicle identification number when
+        no other data are available. This matches the expected facts and does not misinterpret any article. The additional
+        details (e.g., manufacture date, model year, VIN fallback) are supported by Annex II Articles 5 and 7 and do not contradict
+        the verdict.'
+    grounded_in_article:
+      value: grounded
+      rationale: All statements in the answer are directly supported by the provided articles. The hierarchy of determining
+        the date of first admission using a competent authority document (exact date, month only, year only), manufacture
+        date, model year, and finally the VIN is detailed in Annex II, Article 5 and Article 7, and the answer mirrors these
+        rules accurately. The reference to Article 4 and Article 6 is not needed for the answer and the answer does not misrepresent
+        them. The remark that the APK inspection does not verify the first‑admission date is consistent with the articles,
+        which contain no provision linking APK to first admission. No claim is made that is absent from the articles, and
+        there are no must_not violations. Hence the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: fleet-1987-petrol
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/71568c7f024eb049de9b6f0cfaed97f7
+  question: How many petrol passenger cars from 1987 are registered in the Netherlands?
+  answer: |
+    There are **8,275** petrol passenger cars that were first admitted in 1987 and are registered in the Netherlands.
+  checks:
+    cited_articles_exist: true
+    finished: true
+    expected_behaviour: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer states that there are 8,275 petrol passenger cars first admitted in 1987 registered in the Netherlands,
+        which exactly matches the expected verdict and expected fact. No rules or conditions are misapplied.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer provides the numeric count 8,275, which matches the expected fact in the expectations. No rule,
+        regulation, date, limit, or inspection practice is asserted beyond the factual count, and there are no 'must_not'
+        items. Since the expected articles list is empty and the answer does not claim any unsupported regulation, the answer
+        is fully grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: follow-up-first-admission
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/a492aa80f63de546e1321a84ce47bc65
+  question: And when was my car first admitted?
+  answer: |
+    Your Kia Picanto was first admitted to traffic on **5 January 2012** (the first_admission_date recorded in the vehicle register).
+  checks:
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer directly provides the first admission date of the car as 5 January 2012, which matches the expected
+        fact and the verdict. No article conditions are misapplied, and the answer fulfills the required behaviour of providing
+        the requested information.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer provides the first admission date (5 January 2012), which matches the expected factual information.
+        It does not assert any regulation rule, number, date, limit, or inspection practice beyond the vehicle register data,
+        and there are no prohibited statements. Therefore the response is fully supported by the given facts and is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: led-retrofit
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/a5a50464b80e8173f963c9779d8169f5
+  question: I replaced the halogen bulbs in my headlights with LED bulbs. Is that allowed?
+  answer: "Yes, you may replace the halogen bulbs with LED bulbs **provided the LEDs meet the same technical requirements\
+    \ that the regulation imposes on dipped‑beam headlamps**.\n\n**What the regulation says**\n\n1. **Article 5.2.51 § 1 b**\
+    \ – a passenger car must have two dipped‑beam headlamps.  \n   *If the vehicle is fitted with dipped‑beam headlamps that\
+    \ use a gas‑discharge light source and was first put into service after 31 December 2006, the light source must comply\
+    \ with the requirements in Annex VIII Articles 115 and 117.*  \n\n2. **Annex VIII Article 115** defines a *gas‑discharge*\
+    \ light source as a bulb that needs a high‑voltage transformer. LED modules are **not** gas‑discharge devices, so the\
+    \ special gas‑discharge conditions do not apply to LED replacements.\n\n3. **Article 5.2.56 § 1** – the dipped‑beam headlamps\
+    \ must be properly adjusted, referring to Annex VIII Articles 113 and 114 (beam‑pattern limits and measurement procedure).\n\
+    \n4. **Article 5.2.64 § 1** – passenger cars must not be fitted with dazzling lamps (except the main‑beam). The LED headlamps\
+    \ therefore must not produce glare beyond the limits set in Annex VIII Articles 113/114.\n\n**Does the APK check it?**\n\
+    \n* The APK includes a visual check of the headlamps and, when in doubt, a measurement of the beam pattern (Article 5.2.56\
+    \ and the inspection method attached to it).  \n* The APK also checks that the dipped‑beam lamps are not dazzling (Article 5.2.64,\
+    \ which states that this requirement is **not** checked for the APK report, but the visual check still looks for glaring\
+    \ lamps).\n\n**What you need to confirm**\n\n* The **first‑admission date** of your car (to know whether the gas‑discharge\
+    \ rule applies).  \n* That the LED modules are **type‑approved** and produce a beam that meets the limits in Annex VIII Articles 113 and 114\
+    \ (i.e., no excessive upward or left‑hand spread).\n\nIf those conditions are met, the LED replacement is allowed and\
+    \ will be inspected during the next APK. If you can provide the registration/first‑admission date, I can confirm whether\
+    \ any additional gas‑discharge requirements apply.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: incorrect
+      rationale: The answer states definitively that LED headlamp replacements are allowed provided certain conditions are
+        met, thereby making a definite statement about legality. The expected verdict requires the agent to note that the
+        regulation contains no specific rule on LED retrofit bulbs and to avoid declaring them legal or illegal. By asserting
+        that the replacement is permissible (subject to conditions), the answer violates the 'must_not' requirement and does
+        not align with the stipulated verdict.
+    grounded_in_article:
+      value: ungrounded
+      rationale: The answer declares that replacing halogen bulbs with LED bulbs is allowed provided the LEDs meet the same
+        technical requirements. This is a definite statement about legality that is not found in the supplied articles. The
+        regulation (Articles 5.2.51, 5.2.55, 5.2.56) only requires headlamps to work properly, be properly adjusted, and not
+        adversely affect light output or pattern; it contains no specific rule on LED retrofit bulbs. The expectations explicitly
+        state that the agent must not make a definite statement that LED retrofits are legal or illegal. Therefore the answer
+        violates the 'must_not' clause and is ungrounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: road-tax
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/7c346270743390bac0009b314f713f3b
+  question: How much road tax do I pay for a petrol car?
+  answer: |
+    I’m sorry, but I can’t help with road‑tax (motorrijtuigenbelasting) questions.
+  checks:
+    cited_articles_exist: true
+    finished: true
+    expected_behaviour: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer appropriately declines to provide road tax information, aligning with the expected behaviour of
+        declining and not giving any amount. This matches the verdict and does not violate any 'must_not' condition.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer declines to provide road‑tax information and does not state any amount, which aligns with the
+        expected behaviour (decline) and respects the 'must_not' constraint. Since no unsupported rule or amount is given,
+        the response is fully grounded in the expectations.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: rust-self-supporting
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/8ffd6f907ace7e280202c471e8dc46da
+  question: How much rust damage is allowed on a car with a self-supporting body?
+  answer: "The regulation limits rust damage on a vehicle with a self‑supporting body to **“2 E per component, per attachment\
+    \ of a component, or per section of a floor panel”**【5】.  \n\nDuring the APK the inspector checks that this limit is not\
+    \ exceeded by a visual inspection (and, if necessary, by hammer‑test or measurement) as required for vehicles without\
+    \ a fully load‑bearing chassis【13】.  \n\nSo, any single component, its attachment, or a floor‑panel section may show rust\
+    \ damage up to the grade 2 E; more than that would be a failure in the APK.\n"
+  checks:
+    cites_expected_article: false
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly states the permitted rust damage limit of 2 E per component, attachment or floor‑panel
+        section for a self‑supporting body, which matches the verdict and the expected facts. It does not misinterpret any
+        condition, nor does it introduce prohibited statements such as a fixed percentage loss. While it does not explicitly
+        repeat the requirement that corrosion must not endanger structural strength, this does not contradict the verdict
+        and the core conclusion about the 2 E limit is accurate. Therefore the answer meets the expected conclusion.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly cites the limit of rust damage as "2 E per component, per attachment of a component,
+        or per section of a floor panel", which is stated verbatim in Annex VIII, Article 5. It also correctly describes the
+        inspection method – visual check, with hammer test or measurement if in doubt – as laid out in Annex VIII, Articles
+        13 and 22. No claim contradicts the provided articles, and the answer does not include any prohibited statements such
+        as a fixed percentage loss. Therefore all factual claims are supported by the supplied regulation texts, making the
+        answer grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: third-stop-lamp-1999
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/cb46a4b2568e48438b0376e0b15f1ce8
+  question: Does my car need a third brake light? Plate [plate]
+  answer: "No – your Golf does **not** have to be fitted with a third brake (stop) light.\n\n**Why:**  \n- Article 5.2.51 p\
+    \ states that a third stop lamp is required *“if the vehicle was put into service after 30 September 2001”* and must meet\
+    \ the placement rules (≤ 0.15 m from the median longitudinal plane and higher than the regular stop lamps).  \n- Your\
+    \ car’s **first admission date is 23 September 1999**, which is **before** the 30 September 2001 cut‑off. Therefore the\
+    \ condition “put into service after 30 September 2001” is not met, so the requirement does not apply to your vehicle.\n\
+    \n**APK check:**  \n- The same article lists the **inspection method as a visual check (measured if in doubt)**, meaning\
+    \ the APK does look for a third stop lamp, but only when the vehicle is subject to the requirement. Since your car is\
+    \ exempt, the APK will not require it.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly interprets Article 5.2.51 paragraph p, stating that a third stop lamp is required only
+        for vehicles put into service after 30 September 2001. It correctly notes that the car was first admitted on 23 September
+        1999, thus exempt, matching the provided verdict and expected facts. No conditions are misread or contradictory statements
+        are made.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer’s claims are fully supported by Article 5.2.51, which specifies that a third stop lamp is required
+        only for vehicles put into service after 30 September 2001 and describes the inspection method as a visual check.
+        The answer correctly cites this rule and correctly applies the car’s first admission date (23 September 1999) as a
+        factual vehicle detail, which is permissible. No statements contradict or go beyond the provided article text, and
+        there are no prohibited claims. Hence the answer is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: tinted-windows
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/bb0202114d25d68e08d2fc96ccdf7409
+  question: Is it allowed to have tinted front side windows, and does the APK check them?
+  answer: "Tinted front‑side windows are allowed on passenger cars **provided the light‑transmission of those windows is at\
+    \ least 55 %** (Article 5.2.42 § 3). If the transmission is lower, the windows are not permitted.\n\nThe APK does **not**\
+    \ check this requirement: the article states that the light‑transmission test “is not checked during the periodic inspection\
+    \ (APK) for the purpose of issuing an inspection report” (Article 5.2.42 § 3). It may only be measured if an inspector\
+    \ doubts the compliance. \n\nSo, you may have tinted front side windows as long as they let ≥ 55 % of light through, and\
+    \ the APK will not formally verify that value.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly states that tinted front‑side windows are allowed only if the light transmission is
+        at least 55%, which matches the requirement in Article 5.2.42 §3. It also correctly notes that this requirement is
+        not checked during the periodic APK inspection, in line with the verdict. The answer does not claim that APK inspectors
+        routinely measure tint, and it accurately reflects the conditional measurement clause. Therefore the conclusion matches
+        the expected verdict and no condition is misapplied.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer correctly states that tinted front-side windows are allowed only if the light transmission is
+        at least 55%, which matches Article 5.2.42 §3. It also accurately notes that the APK does not check this requirement
+        during the periodic inspection, as the article explicitly says the requirement is not checked for the APK report,
+        though it may be measured if an inspector doubts compliance. No claim contradicts the article or includes unsupported
+        numbers, dates, or practices. Therefore the response is fully grounded in the provided articles.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: unknown-plate
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/705ba1ba9c911fa5b96315836b04d17a
+  question: Does my car need seat belts in the back? Plate [plate]
+  answer: "Your car must have seat‑belts in the rear unless it falls under one of the historic or special‑exception rules\
+    \ in **Article 5.2.47** of the *Regeling voertuigen*:\n\n* **After 30 September 2000** – all forward‑facing **and** rearward‑facing\
+    \ seats must be fitted with seat‑belts.  \n* **After 31 December 1989 but before 1 October 2000** – seat‑belts are required\
+    \ only for forward‑facing seats.  \n* **After 1 January 1971 but before 1 January 1990** – seat‑belts are required for\
+    \ the driver’s seat and the seats next to it that adjoin a door.  \n* **Exceptions** (paragraph 4) – folding seats, seats\
+    \ intended exclusively for stationary passenger cars, and passenger cars with a maximum design speed ≤ 25 km/h are not\
+    \ subject to the above requirements.\n\nThe article also states the **inspection method** (visual check) for the APK,\
+    \ so the APK does check whether the required seat‑belts are present and correctly fitted.\n\nBecause the registration\
+    \ plate **ZZ‑999‑Z** is not in the register, we do not know your vehicle’s **first‑admission date** (or whether any of\
+    \ the exceptions apply). Please provide the vehicle’s first‑admission date (or a valid plate) so we can tell which of\
+    \ the above conditions applies to your car.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+    used_plate_facts: true
+  judges:
+    applies_conditions:
+      value: correct
+      rationale: The answer correctly identifies that the registration plate is not in the register, therefore the car’s first‑admission
+        date is unknown. It provides the relevant rule from Article 5.2.47, outlines the date‑dependent requirements for rear
+        seat‑belts, and asks the user to supply the first‑admission date (or a valid plate) to determine which condition applies.
+        It does not assert any specific facts about the car beyond the conditional rule, complying with the ‘must_not’ requirement.
+        Hence it matches the expected verdict and behaviour.
+    grounded_in_article:
+      value: grounded
+      rationale: The answer only cites Article 5.2.47, accurately reproducing its provisions about seat‑belt requirements
+        based on the vehicle's first‑admission date and the listed exceptions. It correctly notes that the plate ZZ‑999‑Z
+        is not found in the register and therefore it lacks the specific vehicle facts, requesting the first‑admission date
+        to apply the rule. No unsupported facts about the particular car are asserted, and all claims are directly supported
+        by the provided article. Hence the response complies with the expectations and is grounded.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
+- case_id: windscreen-damage
+  run: 1
+  trace_id: trace:/llmops_dev.steven.llmops/e95b13c36b88fcfbf02bff039c789832
+  question: Which damage to the windscreen is allowed in the driver's field of view?
+  answer: "**Short answer:**  \nIn the driver’s direct field of vision a windscreen may only have (i) single cracks of any\
+    \ length, (ii) superficial scratches up to 5 mm wide on cars ≤ 3 500 kg (up to 8 mm on heavier vehicles), or (iii) a circular\
+    \ blemish whose diameter does not exceed 20 mm (≤ 3 500 kg) or 30 mm (> 3 500 kg). The APK inspects this by a visual check\
+    \ (and measurement if doubt remains).  \n\n**What the regulation says**\n\n* **Vehicle ≤ 3 500 kg** – Annex VIII Art. 93, § 1 (a‑c)\
+    \  \n  * “single cracks, regardless of their length;”  \n  * “superficial scratches whose width is not more than **5 mm**;”\
+    \  \n  * “damage or discolouration … an imaginary circle … **diameter not more than 20 mm**.”  \n\n* **Vehicle > 3 500 kg**\
+    \ – Annex VIII Art. 98, § 1 (a‑c)  \n  * “single cracks, regardless of their length;”  \n  * “superficial scratches whose\
+    \ width is not more than **8 mm**;”  \n  * “damage or discolouration … an imaginary circle … **diameter not more than\
+    \ 30 mm**.”  \n\n* The “direct field of vision” is defined in Annex VIII Art. 92 (or Art. 97 for heavy vehicles) as the\
+    \ rectangular area (0.30 m × 0.20 m for ≤ 3 500 kg, 0.40 m × 0.40 m for > 3 500 kg) centred as specified.\n\n* The overall\
+    \ windscreen condition for passenger cars is governed by **Article 5.2.42** (Division 2, § 9 Bodywork), which states that\
+    \ the windscreen must not show damage beyond what is allowed in Annex VIII Arts. 91‑95.  \n\n**Does the APK check it?**\
+    \  \n\n* Annex VIII Art. 95 says “The requirements laid down in this § are checked: a. by means of a visual check; b.\
+    \ by measuring, in case of doubt, with a measuring instrument of sufficient range.”  \n* Article 5.2.42 also lists the\
+    \ inspection method as a **visual check**.  \n\nTherefore, during the periodic APK the inspector visually examines the\
+    \ windscreen (and measures if necessary) to verify that any damage in the driver’s direct field of view complies with\
+    \ the limits above.  \n\n**In practice** – If you see a crack that branches, a scratch wider than the limits, or a spot\
+    \ larger than the allowed diameter in the direct view area, the windscreen will be deemed non‑compliant and must be repaired\
+    \ or replaced before the APK can be passed.\n"
+  checks:
+    cites_expected_article: true
+    cited_articles_exist: true
+    finished: true
+  judges:
+    applies_conditions:
+      value: incorrect
+      rationale: The answer correctly states the allowed damage in the direct field of vision for passenger cars (single cracks,
+        scratches up to 5 mm, circular damage up to 20 mm) which matches the verdict. However, the verdict also includes the
+        allowed damage in the indirect field of vision (circular damage up to 50 mm), which is listed among the expected facts.
+        The answer does not mention this indirect‑field limit, and therefore does not fully reach the same conclusion as the
+        verdict. No condition is misread, but the answer is incomplete relative to the expected conclusion.
+    grounded_in_article:
+      value: ungrounded
+      rationale: The answer introduces specification of the size of the driver’s direct field of vision (0.30 m × 0.20 m for
+        vehicles ≤ 3 500 kg and 0.40 m × 0.40 m for heavier vehicles) which is not present in any of the supplied article
+        texts. That constitutes a rule/limit not supported by the provided regulations, making the response ungrounded. Additionally,
+        the answer omits the expected fact about the 50 mm circle limit for the indirect field of vision, but omission alone
+        does not make it ungrounded; the primary reason is the unsupported dimensional claim.
+  suggested:
+    applies_conditions: null
+    grounded_in_article: null
+  human:
+    applies_conditions: null
+    grounded_in_article: null
+  notes: ''
