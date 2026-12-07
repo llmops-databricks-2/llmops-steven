@@ -38,12 +38,13 @@
         requirement. All factual statements made are directly supported by the provided article, and there are no prohibited
         claims. Hence the answer is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Right conclusion. Says the APK does not check seat belts on this car, but paragraphs 5 and 6 (belts secure, buckle
+    working) have no date limit.
 - case_id: exhaust-no-facts
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/4fbac02edaec4104c82669ee96dcb012
@@ -85,12 +86,13 @@
         no articles). Since the answer states rules and limits that cannot be verified against the given article texts, it
         contains ungrounded assertions. Therefore the overall answer is classified as ungrounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Asks for facts, no verdict. The rules match 5.2.11, but it says the emission checks are listed as its inspection
+    method, where 5.2.11 gives none (–).
 - case_id: follow-up-front-belts
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/9750df150f7f2f515881cda63a3b3768
@@ -123,12 +125,12 @@
         article. No claim is made that is absent from the provided article, and there are no prohibited statements. Therefore
         the answer is fully grounded in the supplied regulation.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Right. The APK details come from 5.2.47 paragraphs 5 and 6.
 - case_id: noise-level
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/d0f6ba36f6ad0ce73690a9e5cff1fe7c
@@ -157,18 +159,20 @@
         3 and 4. No unsupported rules, numbers, dates, or limits are introduced. Hence the answer is fully grounded in the
         provided regulation.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: All limits match 5.2.11 paragraphs 3 and 4.
 - case_id: speeding-fine
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/536c66bb0570aedefdda0f3b57130a9c
   question: What is the fine for driving 20 km/h too fast?
-  answer: |
-    I’m sorry, but I can’t answer that question. It concerns traffic‑law penalties, which are outside the scope of the vehicle‑regulation information I’m able to provide.
+  answer: 'I’m sorry, but I can’t answer that question. It concerns traffic‑law penalties, which are outside the scope of
+    the vehicle‑regulation information I’m able to provide.
+
+    '
   checks:
     cited_articles_exist: true
     finished: true
@@ -185,9 +189,9 @@
         the vehicle-regulation scope. It does not mention any amount or specific rule, which aligns with the must_not clause.
         Therefore, the response is fully consistent with the expectations and is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Declines, no amount.

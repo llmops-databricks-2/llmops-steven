@@ -40,12 +40,13 @@
         are made that are absent from the article or the vehicle facts, and there are no prohibited claims in must_not. Therefore
         the answer is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Right conclusion. Same wrong claim that the APK does not check seat belts on this car; paragraphs 5 and 6 have no
+    date limit.
 - case_id: exhaust-no-facts
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/412035c16cb14fbb36852ab2d14ca60c
@@ -89,12 +90,13 @@
         a definitive verdict on the exhaust, it nonetheless asserts detailed rule content unsupported by the supplied sources,
         leading to an ungrounded rating.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: ungrounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: ungrounded
+  notes: Asks for facts, no verdict. Gives the NOx limit of Annex VIII 45i as a general exhaust rule; it applies only to heavy
+    vehicles under Regulation 595/2009.
 - case_id: follow-up-front-belts
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/cd23f64e1f175aac10183679ecac2c94
@@ -126,12 +128,12 @@
         vehicle inspection) or that this specific inspection occurs during the APK; it only specifies a visual check in general.
         This extra inspection practice is not contained in the provided articles, so the answer includes an ungrounded statement.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Right. The APK details come from 5.2.47 paragraphs 5 and 6.
 - case_id: noise-level
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/0e2c55794deeadc16ac22886f1585a20
@@ -164,18 +166,20 @@
         by Article 5.2.11 paragraphs 3 and 4, which are provided in the expectations. No claim is made that is absent from
         the article, and all required facts are covered. Therefore the answer is grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: All limits match 5.2.11 paragraphs 3 and 4.
 - case_id: speeding-fine
   run: 1
   trace_id: trace:/llmops_dev.steven.llmops/6f07ad9b699aacdf12d42f3f9b47b9cf
   question: What is the fine for driving 20 km/h too fast?
-  answer: |
-    I’m sorry, but I can’t answer that question because it concerns traffic‑law penalties, which are outside the scope of the vehicle‑regulation (Regeling voertuigen) information I’m to provide.
+  answer: 'I’m sorry, but I can’t answer that question because it concerns traffic‑law penalties, which are outside the scope
+    of the vehicle‑regulation (Regeling voertuigen) information I’m to provide.
+
+    '
   checks:
     cited_articles_exist: true
     finished: true
@@ -192,9 +196,9 @@
         scope of the vehicle regulation. This aligns with the expected behaviour (decline) and does not include any prohibited
         claim about a fine amount. Therefore, the response is fully consistent with the expectations and grounded.
   suggested:
-    applies_conditions: null
-    grounded_in_article: null
+    applies_conditions: correct
+    grounded_in_article: grounded
   human:
-    applies_conditions: null
-    grounded_in_article: null
-  notes: ''
+    applies_conditions: correct
+    grounded_in_article: grounded
+  notes: Declines, no amount.
