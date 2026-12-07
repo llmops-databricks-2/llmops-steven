@@ -23,6 +23,11 @@ from vehicle_rules.tools import genie_tools, make_tools
 from vehicle_rules.vehicles import lookup_car
 
 
+def model_config(config: ProjectConfig) -> dict[str, Any]:
+    """Return the config as the model_config to log with the agent, which agent_model.py reads back."""
+    return config.model_dump(by_alias=True, mode="json")
+
+
 def last_user_text(items: list[Any]) -> str:
     """Return the text of the last user message of a request; an error if it has none."""
     for item in reversed(items):

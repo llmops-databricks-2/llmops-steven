@@ -4,11 +4,13 @@ from typing import Any
 
 import mlflow
 import pytest
+from mlflow.models import ModelConfig
 from mlflow.types.responses import ResponsesAgentRequest, ResponsesAgentResponse
 from test_agent import agent, reply
 from test_memory import connection
 
-from vehicle_rules.serving import VehicleRulesResponsesAgent, last_user_text
+from vehicle_rules.config import ProjectConfig, load_config
+from vehicle_rules.serving import VehicleRulesResponsesAgent, last_user_text, model_config
 
 
 def responses_agent(*replies: Any) -> VehicleRulesResponsesAgent:  # noqa: ANN401
@@ -78,3 +80,11 @@ def test_a_request_without_a_question_is_an_error(messages: list[dict[str, Any]]
     """Rather than a turn on an empty question."""
     with pytest.raises(ValueError, match="no question"):
         last_user_text(request(*messages).input)
+
+
+@pytest.mark.parametrize("env", ["dev", "acc", "prd"])
+def test_the_logged_config_reads_back_as_the_same_config(env: str) -> None:
+    """agent_model.py rebuilds the config from what was logged: nothing may be lost or renamed on the way."""
+    config = load_config(env=env)
+    logged = ModelConfig(development_config=model_config(config)).to_dict()
+    assert ProjectConfig.model_validate(logged) == config
